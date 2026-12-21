@@ -110,7 +110,14 @@ GreeneBible/
     auto-scrolls the active verse, play/pause/stop/skip-next, speed slider, English voice picker.
   - Deep links `greenebible://chapter/<ord>/<ch>` route into the reader (backs notification taps in Phase 5).
   - Built & verified on iPhone 17 simulator: book list with chapter counts renders; John 3 opens in reader with KJV text.
-- **Phase 3 — Compare tab:** multi-translation synchronized view. ← next
+- **Phase 3 — Compare tab:** ✅ COMPLETE (2026-12-21)
+  - New "Compare" tab (5-tab bar): book/chapter picker + translation selection sheet (pick up to 4 downloaded translations, persisted in UserDefaults).
+  - `ChapterCompareView` loads each selected translation's chapter in **parallel** (`withTaskGroup` over detached tasks; DB handles resolved on main actor first) and merges rows by verse number — the union of verse numbers keeps every column aligned even if one translation lacks a verse.
+  - Row layout adapts to width: **side-by-side columns on regular width (iPad), stacked translations inside each row on compact (iPhone)**, with a persistent verse-number gutter + alignment dot. Each translation gets a deterministic color chip; text respects the user's font/size prefs.
+  - Missing-verse count surfaced as a toolbar badge; un-downloaded primary selection falls back to any available DB for chapter navigation.
+  - Debug deep links extended: `--gb-deeplink read|compare/chapter/<ord>/<ch>` lands in the target tab + chapter (per-tab jump keys avoid launch races); backs notification taps later.
+  - Verified on iPhone 17 simulator: John 3 KJV+WEB aligned verse-by-verse with colored chips and synced gutter.
+- **Phase 4 — Study & Learn:** search (FTS5), bookmarks/highlights/notes via SwiftData, Strong's popups. ← next
 - **Phase 3 — Compare tab:** multi-translation synchronized view.
 - **Phase 4 — Study & Learn:** search (FTS5), bookmarks/highlights/notes via SwiftData, Strong's popups.
 - **Phase 5 — Home + Plans + Inspire:** Verse of the Day, reading plans w/ progress, notification scheduling.

@@ -66,11 +66,12 @@ struct ReadTabView: View {
         .onAppear(perform: consumeDebugJump)
     }
 
-    /// Test hook (see GreeneBibleApp.init): a `--gb-deeplink` launch argument
-    /// is persisted here and consumed once so automated flows can open the reader.
+    /// Test hook (see GreeneBibleApp.init): a `--gb-deeplink read/chapter/…`
+    /// launch argument is persisted here and consumed once so automated flows
+    /// can open the reader without tap automation.
     private func consumeDebugJump() {
-        guard let jump = UserDefaults.standard.string(forKey: "gb.debugJump") else { return }
-        UserDefaults.standard.removeObject(forKey: "gb.debugJump")
+        guard let jump = UserDefaults.standard.string(forKey: "gb.debugReadJump") else { return }
+        UserDefaults.standard.removeObject(forKey: "gb.debugReadJump")
         let parts = jump.split(separator: "/").map(String.init)
         guard parts.count >= 3, parts[0] == "chapter",
               let ord = Int(parts[1]), let ch = Int(parts[2]),

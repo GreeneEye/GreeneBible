@@ -88,6 +88,20 @@ final class ReadingPrefs: ObservableObject {
                 "Optima", "Avenir Next", "Helvetica Neue", "Menlo"].filter { installed.contains($0) }
     }
 
+    /// SwiftUI `Font` mirroring the reader typography settings (used by Compare
+    /// and other SwiftUI text views; resolveFont is for UIKit attributed strings).
+    func swiftUIFamily(size: CGFloat) -> Font {
+        if !fontFamily.isEmpty, UIFont(name: fontFamily, size: size) != nil {
+            return .custom(fontFamily, size: size)
+        }
+        for candidate in ["New York", "Georgia", "Palatino", "Charter"] {
+            if UIFont(name: candidate, size: size) != nil {
+                return .custom(candidate, size: size)
+            }
+        }
+        return .system(size: size, design: .serif)
+    }
+
     /// All font families available on the device (includes user-installed fonts).
     static var allFamilies: [String] {
         UIFont.familyNames.sorted()

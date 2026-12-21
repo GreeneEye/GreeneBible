@@ -10,6 +10,9 @@ struct TranslationItem: Identifiable {
     let assetFileName: String // GreeneBible-KJV.sqlite
     var isDownloaded: Bool
     var localURL: URL?        // nil until downloaded/bundled
+
+    /// Short label for the compare toolbar, e.g. "KJV + WEB".
+    var abbreviatedName: String { code }
 }
 
 enum LibraryError: LocalizedError {

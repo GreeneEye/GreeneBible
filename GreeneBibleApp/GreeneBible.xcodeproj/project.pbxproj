@@ -8,8 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		33EE884D27937D9B643E48AE /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9861D81FEB2B213D667FFF5B /* SpeechService.swift */; };
+		56D5D53C5D2F093620E8860B /* ChapterCompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2271A0147D0155B47FE928A5 /* ChapterCompareView.swift */; };
 		64BDCF74BBA692A06DA0C4D2 /* ReadingPrefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635D1ACC19DFDEB5E679FE67 /* ReadingPrefs.swift */; };
 		84F1624E3F1028E2782B6EC6 /* TranslationLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B2415FC9DDF01E21167D6A /* TranslationLibrary.swift */; };
+		884AC641BE3D223A209E85DD /* CompareTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 796263E169AB26CA8AD242BA /* CompareTabView.swift */; };
 		B89FB382CF55D0B0503E556C /* ChapterReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D19607056B023B6B1EF9B59 /* ChapterReaderView.swift */; };
 		B9137A7353420723115FF94B /* TranslationsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A38B5D5CE06C3B9B5607C2 /* TranslationsSheet.swift */; };
 		BB337B2F9A0B6967205350F7 /* ReadNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF2EE8AF9E82D823E650958 /* ReadNavigation.swift */; };
@@ -26,10 +28,12 @@
 		016EB911F5B379454C987F16 /* GreeneBible-KJV.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GreeneBible-KJV.sqlite"; sourceTree = "<group>"; };
 		05BDD5FFF6EA34C97D292B7C /* ReaderTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderTextView.swift; sourceTree = "<group>"; };
 		0D19607056B023B6B1EF9B59 /* ChapterReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterReaderView.swift; sourceTree = "<group>"; };
+		2271A0147D0155B47FE928A5 /* ChapterCompareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterCompareView.swift; sourceTree = "<group>"; };
 		3C2CDB72B587501A1045B1A8 /* ScriptureDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptureDatabase.swift; sourceTree = "<group>"; };
 		61A1BFA3DD652199AA8164AB /* TypographySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographySheet.swift; sourceTree = "<group>"; };
 		635D1ACC19DFDEB5E679FE67 /* ReadingPrefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingPrefs.swift; sourceTree = "<group>"; };
 		74A38B5D5CE06C3B9B5607C2 /* TranslationsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationsSheet.swift; sourceTree = "<group>"; };
+		796263E169AB26CA8AD242BA /* CompareTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareTabView.swift; sourceTree = "<group>"; };
 		7DC2D5E1D63B0D16AB595FE7 /* BibleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleModels.swift; sourceTree = "<group>"; };
 		9861D81FEB2B213D667FFF5B /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
 		ABF2EE8AF9E82D823E650958 /* ReadNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadNavigation.swift; sourceTree = "<group>"; };
@@ -74,8 +78,10 @@
 		30ABF2ACF905334965FF62B4 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				796263E169AB26CA8AD242BA /* CompareTabView.swift */,
 				E4F55382BA0F920E3599FCB8 /* ReadTabView.swift */,
 				74A38B5D5CE06C3B9B5607C2 /* TranslationsSheet.swift */,
+				6284A08685CB994DDF003617 /* Compare */,
 				2432402E4BCCA183FAEE2BAB /* Read */,
 			);
 			path = Views;
@@ -87,6 +93,14 @@
 				3C2CDB72B587501A1045B1A8 /* ScriptureDatabase.swift */,
 			);
 			path = Scripture;
+			sourceTree = "<group>";
+		};
+		6284A08685CB994DDF003617 /* Compare */ = {
+			isa = PBXGroup;
+			children = (
+				2271A0147D0155B47FE928A5 /* ChapterCompareView.swift */,
+			);
+			path = Compare;
 			sourceTree = "<group>";
 		};
 		A9933A27365571316ACCD619 /* Models */ = {
@@ -192,7 +206,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				D6C57DB92E147CFB1D69922F /* BibleModels.swift in Sources */,
+				56D5D53C5D2F093620E8860B /* ChapterCompareView.swift in Sources */,
 				B89FB382CF55D0B0503E556C /* ChapterReaderView.swift in Sources */,
+				884AC641BE3D223A209E85DD /* CompareTabView.swift in Sources */,
 				FBF753AEE5E34F28E9A0CCAC /* GreeneBibleApp.swift in Sources */,
 				BB337B2F9A0B6967205350F7 /* ReadNavigation.swift in Sources */,
 				F52EC0A967C74C86CB224501 /* ReadTabView.swift in Sources */,
