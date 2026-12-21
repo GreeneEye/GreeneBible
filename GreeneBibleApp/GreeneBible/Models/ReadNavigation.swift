@@ -18,7 +18,9 @@ final class ReadNavigation: ObservableObject {
                   let ord = Int(parts[1]),
                   let ch = Int(parts[2]),
                   ord >= 1, ord <= 66, ch >= 1 else { return nil }
-            return .chapter(bookOrdinal: ord, chapter: ch)
+            // Optional verse target: greenebible://chapter/43/3/16 → John 3:16.
+            let targetVerse = parts.count > 3 ? Int(parts[3]) : nil
+            return .chapter(bookOrdinal: ord, chapter: ch, verse: targetVerse)
         default:
             return nil
         }

@@ -5,6 +5,7 @@ struct GreeneBibleApp: App {
     @StateObject private var library = TranslationLibrary()
     @StateObject private var speech = SpeechService()
     @StateObject private var readNavigation = ReadNavigation()
+    @StateObject private var appRouter = AppRouter()
 
     var body: some Scene {
         WindowGroup {
@@ -12,6 +13,8 @@ struct GreeneBibleApp: App {
                 .environmentObject(library)
                 .environmentObject(speech)
                 .environmentObject(readNavigation)
+                .environmentObject(appRouter)
+                .modelContainer(for: [Bookmark.self, Highlight.self, StudyNote.self, PlanProgress.self, ReminderSchedule.self])
                 .onAppear(perform: library.bootstrap)
                 .onOpenURL { url in
                     if let route = ReadNavigation.route(for: url) {
@@ -23,33 +26,44 @@ struct GreeneBibleApp: App {
 
     init() {
         // Test hooks (automated/simulator verification only):
-        //   --gb-deeplink read/chapter/43/3     → Read tab, John 3 reader
-        //   --gb-deeplink compare/chapter/43/3  → Compare tab, KJV+WEB synced view
+        //   --gb-deeplink read/chapter/43/3       → Read tab, John 3 reader
+        //   --gb-deeplink compare/chapter/43/3    → Compare tab, KJV+WEB synced view
+        //   --gb-deeplink study/search|saved|strongs → Study tab section
+        //   --gb-deeplink plans | inspire          → Plans / Inspire tab (no route payload)
         // Tab prefix defaults to "read" for backward compatibility.
         let args = ProcessInfo.processInfo.arguments
         if let idx = args.firstIndex(of: "--gb-deeplink"), idx + 1 < args.count {
             let parts = args[idx + 1].split(separator: "/").map(String.init)
             var route = args[idx + 1]
             var tab = "read"
-            if ["read", "compare"].contains(parts[0]) {
+            if ["read", "compare", "study", "plans", "inspire"].contains(parts[0]) {
                 tab = parts[0]
                 route = Array(parts.dropFirst()).joined(separator: "/")
             }
-            // Per-tab keys avoid cross-tab consumption races at launch.
-            let key = tab == "compare" ? "gb.debugCompareJump" : "gb.debugReadJump"
             UserDefaults.standard.set(tab, forKey: "gb.debugTargetTab")
-            UserDefaults.standard.set(route, forKey: key)
+            if !route.isEmpty && route != tab {
+                // Per-tab keys avoid cross-tab consumption races at launch.
+                let key = tab == "compare" ? "gb.debugCompareJump"
+                        : (tab == "study" ? "gb.debugStudyJump" : "gb.debugReadJump")
+                UserDefaults.standard.set(route, forKey: key)
+            }
+        }
+        // Optional prefilled search query for Study-tab automated checks.
+        if let idx = args.firstIndex(of: "--gb-search"), idx + 1 < args.count {
+            UserDefaults.standard.set(args[idx + 1], forKey: "gb.debugSearchQuery")
+            UserDefaults.standard.set("study", forKey: "gb.debugTargetTab")
+            UserDefaults.standard.set("search", forKey: "gb.debugStudyJump")
         }
     }
 }
 
 struct ContentView: View {
     @EnvironmentObject private var library: TranslationLibrary
-    // Test hook: --gb-tab sets the initial tab (0=Read, 1=Compare, …).
-    @State private var selectedTab: Int = UserDefaults.standard.integer(forKey: "gb.debugTab")
+    @EnvironmentObject private var readNavigation: ReadNavigation
+    @EnvironmentObject private var appRouter: AppRouter
 
     var body: some View {
-        TabView(selection: $selectedTab) {
+        TabView(selection: $appRouter.selectedTab) {
             ReadTabView()
                 .tag(0)
                 .tabItem { Label("Read", systemImage: "book.fill") }
@@ -67,6 +81,11 @@ struct ContentView: View {
                 .tabItem { Label("Inspire", systemImage: "sun.and.horizon.fill") }
         }
         .tint(.indigo)
+        // Any queued route (search result, saved item, notification deep link)
+        // pulls the user into the Read tab.
+        .onChange(of: readNavigation.pendingRoute) { newRoute in
+            if newRoute != nil { appRouter.selectedTab = 0 }
+        }
         .onAppear { applyDebugTargetTab() }
     }
 
@@ -76,34 +95,15 @@ struct ContentView: View {
         guard let target = UserDefaults.standard.string(forKey: "gb.debugTargetTab") else { return }
         UserDefaults.standard.removeObject(forKey: "gb.debugTargetTab")
         switch target {
-        case "read":    selectedTab = 0
-        case "compare": selectedTab = 1
-        case "study":   selectedTab = 2
-        case "plans":   selectedTab = 3
-        case "inspire": selectedTab = 4
+        case "read":    appRouter.selectedTab = 0
+        case "compare": appRouter.selectedTab = 1
+        case "study":   appRouter.selectedTab = 2
+        case "plans":   appRouter.selectedTab = 3
+        case "inspire": appRouter.selectedTab = 4
         default: break
         }
     }
 }
 
-// Placeholder tabs — built in later phases. Keeping the shell stable now.
-struct StudyTabView: View {
-    var body: some View {
-        ContentUnavailableView("Study", systemImage: "magnifyingglass",
-                               description: Text("Search, bookmarks & notes arrive in Phase 4."))
-    }
-}
-
-struct PlansTabView: View {
-    var body: some View {
-        ContentUnavailableView("Reading Plans", systemImage: "checklist",
-                               description: Text("Plans & progress tracking arrive in Phase 5."))
-    }
-}
-
-struct InspireTabView: View {
-    var body: some View {
-        ContentUnavailableView("Inspire", systemImage: "sun.and.horizon.fill",
-                               description: Text("Verse-of-the-day reminders arrive in Phase 5."))
-    }
-}
+// Placeholder removed — PlansTabView and InspireTabView now live in Views/Plans/
+// and Views/Inspire/ respectively. Keeping the shell stable: tabs are wired above.

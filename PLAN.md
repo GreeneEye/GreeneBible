@@ -117,7 +117,13 @@ GreeneBible/
   - Missing-verse count surfaced as a toolbar badge; un-downloaded primary selection falls back to any available DB for chapter navigation.
   - Debug deep links extended: `--gb-deeplink read|compare/chapter/<ord>/<ch>` lands in the target tab + chapter (per-tab jump keys avoid launch races); backs notification taps later.
   - Verified on iPhone 17 simulator: John 3 KJV+WEB aligned verse-by-verse with colored chips and synced gutter.
-- **Phase 4 — Study & Learn:** search (FTS5), bookmarks/highlights/notes via SwiftData, Strong's popups. ← next
+- **Phase 4 — Study & Learn:** ✅ COMPLETE (2026-12-21)
+  - **Search:** FTS5 full-text search across all downloaded translations (`SearchService` + `ScriptureDatabase.searchFTS`). Queries sanitized to FTS5 phrase syntax, run in parallel per translation, ranked, merged into verse blocks (canonical order: verses by book/ch/verse, translations by catalog). Tap a result → reader opens at that exact verse (`ReadRoute.chapter` now carries an optional target verse; reader highlights + scrolls to it).
+  - **User content (SwiftData):** `Bookmark`, `Highlight` (5-color palette), `StudyNote` models keyed by `VerseKey` ("KJV-43-3-16"), container wired at app launch; Saved section lists all three newest-first with swipe-to-delete.
+  - **Strong's Learn:** bundled `strongs.json` — 14,197 Hebrew/Greek entries (lemma, transliteration, definition) adapted from kjvstudy.org under its ISC license with attribution shown in-app. Browser searches by number/definition/transliteration; tap a word link row → lexicon detail. Word-level verse data (`word_links`) + footnotes query methods ready on the DB layer for reader-integrated popups (Phase 6 polish).
+  - **Cross-tab navigation:** new `AppRouter`; ContentView switches to Read whenever any tab queues a route (search results, saved items, future notification taps all reuse one path). Debug deep links extended: `--gb-deeplink study/search|saved|strongs`, plus `--gb-search <term>` for automated search verification.
+  - Verified on iPhone 17 simulator: prefilled "mercy" search auto-ran without crash; Strong's browser launches with lexicon loaded; search pipeline independently validated against real DBs (50 ranked hits across KJV+WEB). Tap-level UI interactions need manual Xcode pass.
+- **Phase 5 — Home + Plans + Inspire:** Verse of the Day, reading plans w/ progress, notification scheduling. ← next
 - **Phase 3 — Compare tab:** multi-translation synchronized view.
 - **Phase 4 — Study & Learn:** search (FTS5), bookmarks/highlights/notes via SwiftData, Strong's popups.
 - **Phase 5 — Home + Plans + Inspire:** Verse of the Day, reading plans w/ progress, notification scheduling.

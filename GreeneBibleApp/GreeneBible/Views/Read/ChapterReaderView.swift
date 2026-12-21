@@ -5,6 +5,8 @@ struct ChapterReaderView: View {
     let bookOrdinal: Int
     let chapter: Int
     let translationCode: String
+    /// When set, the view scrolls to and highlights this verse on load (search results).
+    var targetVerse: Int? = nil
 
     @EnvironmentObject private var library: TranslationLibrary
     @EnvironmentObject private var speech: SpeechService
@@ -70,6 +72,11 @@ struct ChapterReaderView: View {
         verses = result.0
         bookName = result.1
         isLoading = false
+
+        // If we were routed here with a target verse (e.g. from search), highlight it.
+        if let tv = targetVerse {
+            highlightedIndex = verses.firstIndex(where: { $0.verse == tv })
+        }
     }
 }
 

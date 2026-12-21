@@ -104,6 +104,117 @@ final class ScriptureDatabase {
         sqlite3_bind_text(stmt, 3, translationCode, -1, SQLITE_TRANSIENT)
         return sqlite3_step(stmt) == SQLITE_ROW ? Int(sqlite3_column_int(stmt, 0)) : 0
     }
+
+    /// FTS5 full-text search over this translation's verses, ordered by relevance.
+    /// `match` must already be a sanitized FTS query string (see SearchService.sanitize).
+    func searchFTS(match: String, translationCode: String, limit: Int = 25) -> [SearchHit] {
+        // verses_fts is an external-content/rowid table whose rowid maps to verses.id.
+        let sql = """
+            SELECT v.book_ord, v.chapter, v.verse, v.text
+            FROM verses_fts f
+            JOIN verses v ON v.id = f.rowid
+            WHERE f.verses_fts MATCH ? AND v.translation = ?
+            ORDER BY rank
+            LIMIT ?
+            """
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
+        defer { sqlite3_finalize(stmt) }
+        if sqlite3_bind_text(stmt, 1, match, -1, SQLITE_TRANSIENT) != SQLITE_OK { return [] }
+        sqlite3_bind_text(stmt, 2, translationCode, -1, SQLITE_TRANSIENT)
+        sqlite3_bind_int(stmt, 3, Int32(limit))
+        var out: [SearchHit] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            let text = columnText(stmt, 3) ?? ""
+            guard !text.isEmpty else { continue }
+            out.append(SearchHit(
+                code: translationCode,
+                bookOrdinal: Int(sqlite3_column_int(stmt, 0)),
+                chapter: Int(sqlite3_column_int(stmt, 1)),
+                verse: Int(sqlite3_column_int(stmt, 2)),
+                text: text))
+        }
+        return out
+    }
+
+    /// Word links for one verse: (word, strong) pairs in reading order.
+    /// KJV/WEB DBs populate this from USFM \w markup; others return [].
+    func wordLinks(bookOrdinal: Int, chapter: Int, verse: Int) -> [(word: String, strong: String)] {
+        let sql = """
+            SELECT wl.word, wl.strong
+            FROM word_links wl
+            JOIN verses v ON v.id = wl.verse_rowid
+            WHERE v.book_ord=? AND v.chapter=? AND v.verse=? AND v.translation=?
+            ORDER BY wl.rowid
+            """
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_int(stmt, 1, Int32(bookOrdinal))
+        sqlite3_bind_int(stmt, 2, Int32(chapter))
+        sqlite3_bind_int(stmt, 3, Int32(verse))
+        sqlite3_bind_text(stmt, 4, translationCode, -1, SQLITE_TRANSIENT)
+        var out: [(String, String)] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            out.append((columnText(stmt, 0) ?? "", columnText(stmt, 1) ?? ""))
+        }
+        return out.map { (word: $0.0, strong: $0.1) }
+    }
+
+    /// Total verse rows for this translation (cached by callers for VotD lookups).
+    func verseTotal() -> Int {
+        let sql = "SELECT COUNT(*) FROM verses WHERE translation=?"
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return 0 }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, translationCode, -1, SQLITE_TRANSIENT)
+        return sqlite3_step(stmt) == SQLITE_ROW ? Int(sqlite3_column_int(stmt, 0)) : 0
+    }
+
+    /// Deterministic verse lookup by zero-based index over `ORDER BY id` rows.
+    /// Used by VerseOfDayService for stable daily picks without loading all verses.
+    func singleVerse(byRowIndex index: Int) -> Verse? {
+        let sql = """
+            SELECT book_ord, chapter, verse, text
+            FROM verses WHERE translation=?
+            ORDER BY id LIMIT 1 OFFSET ?
+            """
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return nil }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_text(stmt, 1, translationCode, -1, SQLITE_TRANSIENT)
+        sqlite3_bind_int(stmt, 2, Int32(max(0, index)))
+        guard sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+        let text = columnText(stmt, 3) ?? ""
+        guard !text.isEmpty else { return nil }
+        return Verse(translation: translationCode,
+                     bookOrdinal: Int(sqlite3_column_int(stmt, 0)),
+                     chapter: Int(sqlite3_column_int(stmt, 1)),
+                     verse: Int(sqlite3_column_int(stmt, 2)),
+                     text: text)
+    }
+
+    /// Footnotes attached to one verse (KJV DB only; empty elsewhere).
+    func footnotes(bookOrdinal: Int, chapter: Int, verse: Int) -> [String] {
+        let sql = """
+            SELECT fn.text
+            FROM footnotes fn
+            JOIN verses v ON v.id = fn.verse_rowid
+            WHERE v.book_ord=? AND v.chapter=? AND v.verse=? AND v.translation=?
+            """
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_int(stmt, 1, Int32(bookOrdinal))
+        sqlite3_bind_int(stmt, 2, Int32(chapter))
+        sqlite3_bind_int(stmt, 3, Int32(verse))
+        sqlite3_bind_text(stmt, 4, translationCode, -1, SQLITE_TRANSIENT)
+        var out: [String] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            if let t = columnText(stmt, 0), !t.isEmpty { out.append(t) }
+        }
+        return out
+    }
 }
 
 private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)

@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// Navigation routes for the Read tab.
+/// Navigation routes for the Read tab. `verse` on .chapter optionally scrolls
+/// to a specific verse (used by search results, notifications, Strong's links);
+/// pass nil for plain chapter opens.
 enum ReadRoute: Hashable {
     case book(Int)            // ordinal -> chapter list
-    case chapter(bookOrdinal: Int, chapter: Int)
+    case chapter(bookOrdinal: Int, chapter: Int, verse: Int?)
 }
 
 struct ReadTabView: View {
@@ -45,10 +47,10 @@ struct ReadTabView: View {
                 switch route {
                 case .book(let ord):
                     ChapterListView(bookOrdinal: ord, translationCode: selectedCode) { ch in
-                        path.append(ReadRoute.chapter(bookOrdinal: ord, chapter: ch))
+                        path.append(ReadRoute.chapter(bookOrdinal: ord, chapter: ch, verse: nil))
                     }
-                case .chapter(let ord, let ch):
-                    ChapterReaderView(bookOrdinal: ord, chapter: ch, translationCode: selectedCode)
+                case .chapter(let ord, let ch, let targetVerse):
+                    ChapterReaderView(bookOrdinal: ord, chapter: ch, translationCode: selectedCode, targetVerse: targetVerse)
                 }
             }
             .sheet(isPresented: $showTranslations) {
@@ -76,7 +78,7 @@ struct ReadTabView: View {
         guard parts.count >= 3, parts[0] == "chapter",
               let ord = Int(parts[1]), let ch = Int(parts[2]),
               ord >= 1, ord <= 66, ch >= 1 else { return }
-        path.append(ReadRoute.chapter(bookOrdinal: ord, chapter: ch))
+        path.append(ReadRoute.chapter(bookOrdinal: ord, chapter: ch, verse: nil))
     }
 
     private var selectedLabel: String {
