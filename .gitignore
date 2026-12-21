@@ -18,3 +18,4 @@ data/build/*.sqlite
 data/build/*-journal
 *.log
 .DS_Store
+GreeneBibleApp/build/

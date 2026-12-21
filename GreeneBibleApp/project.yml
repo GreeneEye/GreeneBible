@@ -1,0 +1,45 @@
+name: GreeneBible
+options:
+  bundleIdPrefix: com.greeneye
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "2"
+    GENERATE_INFOPLIST_FILE: NO
+    INFOPLIST_FILE: GreeneBible/Resources/Info.plist
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  GreeneBible:
+    type: application
+    platform: iOS
+    sources:
+      - path: GreeneBible/Models
+      - path: GreeneBible/Scripture
+      - path: GreeneBible/Services
+      - path: GreeneBible/Views
+      - path: GreeneBible/GreeneBibleApp.swift
+      - path: GreeneBible/Resources
+        type: resource
+        buildPhase: resources
+        excludes:
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.greeneye.greenebible
+        PRODUCT_NAME: GreeneBible
+
+schemes:
+  GreeneBible:
+    build:
+      targets:
+        GreeneBible: all
+    run:
+      config: Debug
+    archive:
+      config: Release

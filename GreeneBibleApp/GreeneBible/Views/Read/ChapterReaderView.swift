@@ -1,0 +1,139 @@
+import SwiftUI
+
+/// Full-screen chapter reader: scripture text + typography toolbar + audio player bar.
+struct ChapterReaderView: View {
+    let bookOrdinal: Int
+    let chapter: Int
+    let translationCode: String
+
+    @EnvironmentObject private var library: TranslationLibrary
+    @EnvironmentObject private var speech: SpeechService
+    @ObservedObject private var prefs = ReadingPrefs.shared
+
+    @State private var verses: [Verse] = []
+    @State private var bookName = ""
+    @State private var showTypography = false
+    @State private var isLoading = true
+    /// Verse index currently highlighted by speech (bound into ReaderTextView).
+    @State private var highlightedIndex: Int?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if isLoading {
+                ProgressView("Loading chapter…").frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if verses.isEmpty {
+                ContentUnavailableView("Chapter not found", systemImage: "book.closed")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ReaderTextView(verses: verses, prefs: prefs, highlightedVerseIndex: $highlightedIndex) { idx in
+                    // Tap a verse -> listen from here (or jump if already playing).
+                    if speech.hasLoadedVerses || speech.isSpeaking {
+                        speech.jumpTo(idx)
+                    } else {
+                        speech.playChapter(verses, fromIndex: idx)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+
+            AudioPlayerBar(verses: verses, highlightedIndex: $highlightedIndex)
+        }
+        .navigationTitle("\(bookName) \(chapter)")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showTypography = true
+                } label: {
+                    Image(systemName: "textformat")
+                }
+                .accessibilityLabel("Reading settings")
+            }
+        }
+        .sheet(isPresented: $showTypography) {
+            TypographySheet(prefs: prefs)
+        }
+        .task { await loadChapter() }
+        .onDisappear { speech.stop() }
+        // Keep the reader highlight in sync with the active spoken verse.
+        .onChange(of: speech.currentVerseIndex) { newValue in
+            highlightedIndex = newValue
+        }
+    }
+
+    private func loadChapter() async {
+        guard let db = library.database(for: translationCode) else { isLoading = false; return }
+        let result: ([Verse], String) = await Task.detached(priority: .userInitiated) {
+            (db.verses(bookOrdinal: bookOrdinal, chapter: chapter),
+             BibleBooks.table.first(where: { $0.0 == bookOrdinal })?.1 ?? "")
+        }.value
+        verses = result.0
+        bookName = result.1
+        isLoading = false
+    }
+}
+
+/// Bottom bar with play/pause, stop, rate + voice controls for read-aloud.
+struct AudioPlayerBar: View {
+    let verses: [Verse]
+    @Binding var highlightedIndex: Int?
+    @EnvironmentObject private var speech: SpeechService
+
+    var body: some View {
+        VStack(spacing: 6) {
+            if let idx = speech.currentVerseIndex, verses.indices.contains(idx) {
+                Text("Reading verse \(idx + 1) of \(verses.count)")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: 20) {
+                Button {
+                    speech.stop()
+                } label: {
+                    Image(systemName: "stop.fill")
+                }
+                .disabled(!speech.isSpeaking)
+
+                Button {
+                    if speech.isSpeaking && !speech.isPaused {
+                        speech.pause()
+                    } else if speech.isPaused {
+                        speech.resume()
+                    } else {
+                        speech.playChapter(verses, fromIndex: highlightedIndex ?? 0)
+                    }
+                } label: {
+                    Image(systemName: speech.isSpeaking && !speech.isPaused ? "pause.circle.fill" : "play.circle.fill")
+                        .font(.system(size: 38))
+                }
+                .disabled(verses.isEmpty)
+
+                Button {
+                    // Skip to next verse while playing.
+                    if let cur = speech.currentVerseIndex, cur + 1 < verses.count {
+                        speech.playChapter(verses, fromIndex: cur + 1)
+                    }
+                } label: {
+                    Image(systemName: "forward.fill")
+                }
+                .disabled(!speech.isSpeaking || (speech.currentVerseIndex ?? -1) >= verses.count - 1)
+            }
+
+            HStack {
+                Text("Speed").font(.caption).foregroundStyle(.secondary)
+                Slider(value: Binding(get: { Double(speech.rate) }, set: { speech.setRate(Float($0)) }), in: 0.2...0.7)
+                    .frame(width: 140)
+                Menu {
+                    ForEach(SpeechService.englishVoices, id: \.identifier) { v in
+                        Button(v.name) { speech.setVoice(identifier: v.identifier) }
+                    }
+                } label: {
+                    Image(systemName: "person.wave.2")
+                }
+            }
+        }
+        .padding(.horizontal, 24).padding(.vertical, 10)
+        .background(.ultraThinMaterial)
+    }
+}
