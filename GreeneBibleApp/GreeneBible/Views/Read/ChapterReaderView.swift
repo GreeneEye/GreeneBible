@@ -100,6 +100,7 @@ struct AudioPlayerBar: View {
                 } label: {
                     Image(systemName: "stop.fill")
                 }
+                .accessibilityLabel("Stop reading aloud")
                 .disabled(!speech.isSpeaking)
 
                 Button {
@@ -114,6 +115,7 @@ struct AudioPlayerBar: View {
                     Image(systemName: speech.isSpeaking && !speech.isPaused ? "pause.circle.fill" : "play.circle.fill")
                         .font(.system(size: 38))
                 }
+                .accessibilityLabel(speech.isSpeaking && !speech.isPaused ? "Pause reading aloud" : "Play chapter aloud")
                 .disabled(verses.isEmpty)
 
                 Button {
@@ -124,6 +126,7 @@ struct AudioPlayerBar: View {
                 } label: {
                     Image(systemName: "forward.fill")
                 }
+                .accessibilityLabel("Skip to next verse")
                 .disabled(!speech.isSpeaking || (speech.currentVerseIndex ?? -1) >= verses.count - 1)
             }
 
@@ -131,6 +134,8 @@ struct AudioPlayerBar: View {
                 Text("Speed").font(.caption).foregroundStyle(.secondary)
                 Slider(value: Binding(get: { Double(speech.rate) }, set: { speech.setRate(Float($0)) }), in: 0.2...0.7)
                     .frame(width: 140)
+                    .accessibilityLabel("Reading speed")
+                    .accessibilityValue(String(format: "%.1f times normal", Double(speech.rate)))
                 Menu {
                     ForEach(SpeechService.englishVoices, id: \.identifier) { v in
                         Button(v.name) { speech.setVoice(identifier: v.identifier) }
@@ -138,6 +143,7 @@ struct AudioPlayerBar: View {
                 } label: {
                     Image(systemName: "person.wave.2")
                 }
+                .accessibilityLabel("Choose voice")
             }
         }
         .padding(.horizontal, 24).padding(.vertical, 10)

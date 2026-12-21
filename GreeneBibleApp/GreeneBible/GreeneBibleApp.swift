@@ -61,8 +61,31 @@ struct ContentView: View {
     @EnvironmentObject private var library: TranslationLibrary
     @EnvironmentObject private var readNavigation: ReadNavigation
     @EnvironmentObject private var appRouter: AppRouter
+    /// First-run onboarding gate (persisted in UserDefaults).
+    @State private var hasOnboarded = UserDefaults.standard.bool(forKey: "gb.onboarded")
+    @State private var showSettings = false
 
     var body: some View {
+        Group {
+            if hasOnboarded {
+                mainTabs
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                                .accessibilityLabel("Settings")
+                        }
+                    }
+                    .sheet(isPresented: $showSettings) { SettingsView() }
+            } else {
+                OnboardingView {
+                    hasOnboarded = true
+                    UserDefaults.standard.set(true, forKey: "gb.onboarded")
+                }
+            }
+        }
+    }
+
+    private var mainTabs: some View {
         TabView(selection: $appRouter.selectedTab) {
             ReadTabView()
                 .tag(0)

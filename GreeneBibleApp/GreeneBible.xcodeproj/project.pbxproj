@@ -11,6 +11,7 @@
 		3694E9BDB75BEF6EBC3595C1 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 286487D16F3061C2DE96B436 /* AppRouter.swift */; };
 		3D8D67046A224B020219DA86 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8DC688927350E5F82220A9E /* NotificationService.swift */; };
 		41B4A249411D9F386AB023A0 /* InspireTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 144C9B17BD1AB0D8FF7FF174 /* InspireTabView.swift */; };
+		5010FE22FE7AFD286A37C1D8 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ABAA29A093386E44685B3CD /* OnboardingView.swift */; };
 		56D5D53C5D2F093620E8860B /* ChapterCompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2271A0147D0155B47FE928A5 /* ChapterCompareView.swift */; };
 		602BC53F76CD24E1924BEE55 /* UserLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAE9D03D7A12A8E184254924 /* UserLibrary.swift */; };
 		64BDCF74BBA692A06DA0C4D2 /* ReadingPrefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635D1ACC19DFDEB5E679FE67 /* ReadingPrefs.swift */; };
@@ -21,6 +22,7 @@
 		84F1624E3F1028E2782B6EC6 /* TranslationLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B2415FC9DDF01E21167D6A /* TranslationLibrary.swift */; };
 		860BBFCD2DEA874969F4899E /* StrongLexiconService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8BD6C330EE9FD1B7135F6FE /* StrongLexiconService.swift */; };
 		884AC641BE3D223A209E85DD /* CompareTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 796263E169AB26CA8AD242BA /* CompareTabView.swift */; };
+		89877AEFF5B36A820FC9F82A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06338BA8456AEF8CEC8C87FF /* SettingsView.swift */; };
 		95E87DF3276AB2DD75E280D4 /* PlansTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D00DB1983D7C556F8F0415 /* PlansTabView.swift */; };
 		9F0941BAC617DE25F6116007 /* VerseOfDayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634A8B071BDC194B77451294 /* VerseOfDayService.swift */; };
 		A5BEE1ECBA7E7E23D4F339A4 /* ReminderTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F78726353FDEEFE18E7E3AD /* ReminderTimesView.swift */; };
@@ -43,12 +45,14 @@
 /* Begin PBXFileReference section */
 		016EB911F5B379454C987F16 /* GreeneBible-KJV.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GreeneBible-KJV.sqlite"; sourceTree = "<group>"; };
 		05BDD5FFF6EA34C97D292B7C /* ReaderTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderTextView.swift; sourceTree = "<group>"; };
+		06338BA8456AEF8CEC8C87FF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		0D19607056B023B6B1EF9B59 /* ChapterReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterReaderView.swift; sourceTree = "<group>"; };
 		144C9B17BD1AB0D8FF7FF174 /* InspireTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspireTabView.swift; sourceTree = "<group>"; };
 		1F78726353FDEEFE18E7E3AD /* ReminderTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTimesView.swift; sourceTree = "<group>"; };
 		2271A0147D0155B47FE928A5 /* ChapterCompareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterCompareView.swift; sourceTree = "<group>"; };
 		22BBF80BAC912E13E766BB84 /* plans.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = plans.json; sourceTree = "<group>"; };
 		286487D16F3061C2DE96B436 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		2ABAA29A093386E44685B3CD /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		3C2CDB72B587501A1045B1A8 /* ScriptureDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptureDatabase.swift; sourceTree = "<group>"; };
 		4F4142709EC5FF133D6BD95C /* StudySections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySections.swift; sourceTree = "<group>"; };
 		53C14D6D9C468C2A003C8473 /* StrongsBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrongsBrowserView.swift; sourceTree = "<group>"; };
@@ -115,8 +119,10 @@
 				74A38B5D5CE06C3B9B5607C2 /* TranslationsSheet.swift */,
 				6284A08685CB994DDF003617 /* Compare */,
 				C0F07EADABB84F74E4481767 /* Inspire */,
+				AF44CC361BD0E2C60D471CEB /* Onboarding */,
 				97AE64E1573EC6600F13931E /* Plans */,
 				2432402E4BCCA183FAEE2BAB /* Read */,
+				5BFAAE7BAEE540EF9009B64E /* Settings */,
 				BBA6D292851D8FC53E70917D /* Study */,
 			);
 			path = Views;
@@ -128,6 +134,14 @@
 				3C2CDB72B587501A1045B1A8 /* ScriptureDatabase.swift */,
 			);
 			path = Scripture;
+			sourceTree = "<group>";
+		};
+		5BFAAE7BAEE540EF9009B64E /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				06338BA8456AEF8CEC8C87FF /* SettingsView.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		6284A08685CB994DDF003617 /* Compare */ = {
@@ -157,6 +171,14 @@
 				DAE9D03D7A12A8E184254924 /* UserLibrary.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		AF44CC361BD0E2C60D471CEB /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				2ABAA29A093386E44685B3CD /* OnboardingView.swift */,
+			);
+			path = Onboarding;
 			sourceTree = "<group>";
 		};
 		B73099171814646D75FBDF44 /* Services */ = {
@@ -240,6 +262,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					15207B00201AFE90587DD62D = {
+						DevelopmentTeam = 339M4M39UM;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = E4A13C6F52D90CC74A6B7A3C /* Build configuration list for PBXProject "GreeneBible" */;
@@ -287,6 +313,7 @@
 				FBF753AEE5E34F28E9A0CCAC /* GreeneBibleApp.swift in Sources */,
 				41B4A249411D9F386AB023A0 /* InspireTabView.swift in Sources */,
 				3D8D67046A224B020219DA86 /* NotificationService.swift in Sources */,
+				5010FE22FE7AFD286A37C1D8 /* OnboardingView.swift in Sources */,
 				675DA165B5A6F27DEA127315 /* PlanCatalogService.swift in Sources */,
 				717BBCD20C677B5AA91154A9 /* PlanModels.swift in Sources */,
 				95E87DF3276AB2DD75E280D4 /* PlansTabView.swift in Sources */,
@@ -297,6 +324,7 @@
 				A5BEE1ECBA7E7E23D4F339A4 /* ReminderTimesView.swift in Sources */,
 				CED28CECFAA51C712771DE50 /* ScriptureDatabase.swift in Sources */,
 				F9A4F244979D60FFD922AA53 /* SearchService.swift in Sources */,
+				89877AEFF5B36A820FC9F82A /* SettingsView.swift in Sources */,
 				33EE884D27937D9B643E48AE /* SpeechService.swift in Sources */,
 				860BBFCD2DEA874969F4899E /* StrongLexiconService.swift in Sources */,
 				CB41C0084110E64728C3A2E9 /* StrongsBrowserView.swift in Sources */,
@@ -363,9 +391,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 339M4M39UM;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -380,7 +410,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = GreeneBible/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -424,9 +454,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 339M4M39UM;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -447,7 +479,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = GreeneBible/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
