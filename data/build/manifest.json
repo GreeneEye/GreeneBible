@@ -1,0 +1,64 @@
+{
+  "translations": [
+    {
+      "code": "KJV",
+      "name": "King James Version",
+      "description": "King James Version (1769 edition), public domain.",
+      "file": "GreeneBible-KJV.sqlite",
+      "verses": 31219,
+      "books": 66,
+      "size_bytes": 22888448,
+      "sha256": "cde43c6fe2f2d59b51f21852a746332f44e6492b6bcdb410538ec714b966abf0"
+    },
+    {
+      "code": "WEB",
+      "name": "World English Bible",
+      "description": "World English Bible, public domain.",
+      "file": "GreeneBible-WEB.sqlite",
+      "verses": 31220,
+      "books": 66,
+      "size_bytes": 34164736,
+      "sha256": "2a95f4f3abdcacb114a5c328cd0cb7c7be5a6851eb9174d7a6a6c7a2b9af84ec"
+    },
+    {
+      "code": "ASV",
+      "name": "American Standard Version",
+      "description": "American Standard Version (1901), public domain.",
+      "file": "GreeneBible-ASV.sqlite",
+      "verses": 31203,
+      "books": 66,
+      "size_bytes": 35254272,
+      "sha256": "0a93fb9956c1a428ab337837242f6e2398417daf83e39f49d7102cdc5f61c668"
+    },
+    {
+      "code": "YLT",
+      "name": "Young's Literal Translation",
+      "description": "Young's Literal Translation (1862), public domain.",
+      "file": "GreeneBible-YLT.sqlite",
+      "verses": 31102,
+      "books": 66,
+      "size_bytes": 9121792,
+      "sha256": "6f66f777d8c35499fbb2b0be8b992a29be18b2ba30d92960665f3c24107ac766"
+    },
+    {
+      "code": "BBE",
+      "name": "Basic English Bible",
+      "description": "The Bible in Basic English, public domain.",
+      "file": "GreeneBible-BBE.sqlite",
+      "verses": 31086,
+      "books": 66,
+      "size_bytes": 9203712,
+      "sha256": "759ed6c5ff2f3275e7205b2d7786a04d52fe71443d949beab337940fd26e82a6"
+    },
+    {
+      "code": "DARBY",
+      "name": "Darby Bible",
+      "description": "Darby Bible (1865/1890), public domain - copy freely.",
+      "file": "GreeneBible-DARBY.sqlite",
+      "verses": 31099,
+      "books": 66,
+      "size_bytes": 9560064,
+      "sha256": "f74420a291d6f212338afa8fe3c5185a8f696d233451346d42fd06051279150e"
+    }
+  ]
+}

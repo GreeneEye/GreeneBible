@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "file": "eng-kjv_usfm.zip",
+      "sha256": "2d88d0a00a0af0862457416c15656f617cfa64fe4c52b68cd8c4127302385508",
+      "bytes": 2771067
+    },
+    {
+      "file": "eng-web_usfm.zip",
+      "sha256": "20e9aa0854e4a7f00153f6acdff2ca51bd9e939380736c01db3bf6bb9f0b3dcd",
+      "bytes": 3249594
+    },
+    {
+      "file": "asv_usfm.zip",
+      "sha256": "61922caa2ecb1c052314dfcc2ec57e49fe95dc9e5564e92c17d4ac2ac2a10f63",
+      "bytes": 2875179
+    },
+    {
+      "file": "YLT.zip",
+      "sha256": "d29610d52efb1979e106dfc21337e8f331e5d421c20836a183ea8656684e0892",
+      "bytes": 1430869
+    },
+    {
+      "file": "BBE.zip",
+      "sha256": "a4a554dc988043b735bd346f2b4015357073cb59f8720fecde7ae128563222e6",
+      "bytes": 1391890
+    },
+    {
+      "file": "DARBY.zip",
+      "sha256": "5b9a8041f75a6189fc2d8cbe5f25204ff0d5cd237d7e1c842f2963fc7d04ab75",
+      "bytes": 3095627
+    }
+  ]
+}

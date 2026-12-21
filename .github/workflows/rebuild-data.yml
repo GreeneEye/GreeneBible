@@ -1,0 +1,38 @@
+name: Rebuild & publish translation data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'   # every Monday 06:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install pysword
+      - name: Fetch sources
+        run: python3 tools/fetch_sources.py --force
+      - name: Build databases
+        run: python3 tools/build_db.py
+      - name: Validate
+        run: python3 tools/validate_db.py
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="data-$(date -u +%Y.%m.%d)"
+          # Delete previous auto-release for today if re-run same day
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            --title "Translation data $TAG" \
+            --notes "Automated rebuild of all GreeneBible translation databases." \
+            data/build/GreeneBible-*.sqlite data/build/manifest.json
+          echo "Published $TAG"

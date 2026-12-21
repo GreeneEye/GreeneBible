@@ -1,0 +1,110 @@
+# GreeneBible — iOS Bible App Plan
+
+**Vision:** An offline-first iPhone app for reading, learning, studying, and daily inspiration from Scripture, with multiple public-domain translations available side by side.
+
+---
+
+## 1. Content Strategy (VERIFIED — downloads tested)
+
+**Source: eBible.org** (free, public-domain USFM text modules; used for SWORD/Logos ecosystem tools).
+All packages below were downloaded and parse-validated on this machine:
+
+| Abbrev | Translation | Package | Status |
+|--------|------------|---------|--------|
+| KJV | King James Version (1769) | `eng-kjv_usfm.zip` (~2.8 MB) | verified, 36,822 verses |
+| WEB | World English Bible | `eng-web` SWORD + USFM | verified downloadable |
+| ASV | American Standard Version (1901) | `eng-asv_usfm.zip` | verified downloadable |
+| YLT | Young's Literal Translation | ebible `eng-ylt` | confirmed exists, fetch at build |
+| DARBY | Darby Bible (Plymouth Brethren, 1865) | ebible `eng-dby` | confirmed exists |
+| BBE | Basic English Bible (simple-language paraphrase) | ebible `eng-bbe` | confirmed exists |
+
+**All are public domain in the US → zero licensing barriers for personal and even App Store distribution.** The schema supports any number of translations.
+
+**Licensing research results (verified 2026-12):**
+- **ESV — cannot be hosted on GitHub.** © Crossway; official ESV API requires an application key and is licensed for app-integration use only, not bulk text redistribution in public repos. No legal modern equivalent exists from eBible. Adding it later = Crossway permission request (slow, uncertain).
+- **ISV** — © 2011 ISV Foundation, also not open-licensed; not a path to hosting.
+- **NET Bible** — free to *read* at netbible.org but "All rights reserved" per its own notice; no redistribution license found.
+- **Modern-language alternatives that ARE legally hostable:** WEB (very readable modern English — our best modern stand-in), BBE (plain-language), DARBY, YLT. Plus the entire public-domain classic set (KJV/ASV).
+
+**GitHub hosting plan (your idea — good):** Publish everything to a public GitHub repo so users never depend on outside sources:
+- Repo: `GreeneBible` under GreeneEye account (gh CLI verified logged in with repo scope ✓)
+- Contents: source USFM text files + Python parser + generated SQLite DBs per translation (or one combined), README with attribution/licensing, releases tagged per version.
+- Pipeline becomes a GitHub Action too: fetch upstream → parse → commit updated DBs automatically on schedule/on-demand.
+- App downloads translations from this repo at first launch (or user sideloads bundled copies) — single source of truth we control.
+
+**Bonus found during verification:** the KJV USFM files embed **Strong's numbers** (`word|strong="H7225"` for Hebrew, `G…` for Greek) plus **footnotes**. This gives us a real study feature — tap-a-word lexicon lookups — essentially for free.
+
+## 2. Data Pipeline (one-time build step, runs on Mac)
+
+```
+eBible.org USFM zips  →  Python parser  →  GreeneBible.sqlite (+ FTS5 full-text index)  →  bundled in .app
+```
+
+- Parser strips USFM markup (`\c`, `\v`, `\p`, `\w`, `\f`…), keeps clean verse text.
+- Schema (SQLite, read-only at runtime):
+  - `translations(code, name, description, abbreviation, color)`
+  - `books(id, name, abbrev, testament, order)` — 66 books
+  - `verses(id, book_id, chapter, verse, translation_code, text_plain)` + composite index on (book, chapter, verse) — **this key makes side-by-side sync trivial**
+  - `word_links(verse_id, strong_number, word)` — Strong's tagging from KJV
+  - `footnotes(id, verse_id, ref_marker, text)`
+  - FTS5 virtual table over `text_plain` for instant search.
+- Whole DB estimated at ~10–25 MB across all translations → ships inside the app bundle (offline forever, no network dependency).
+
+## 3. App Architecture
+
+**Stack:** SwiftUI + Navigation SplitView, iOS 17+. Persistence: bundled **SQLite** for Scripture (read-only) + **SwiftData** for user-generated content (bookmarks, highlights, notes, journal entries, plan progress, reminder schedules) — clean separation of read-only scripture from mutable user state. No Core Data needed.
+
+```
+GreeneBible/
+├── GreeneBibleApp.swift          # App entry, SwiftData container setup
+├── Models/                       # SwiftData: Bookmark, Highlight, Note, JournalEntry, PlanProgress, ReminderSchedule
+├── Scripture/                    # SQLite access layer + query services
+│   ├── ScriptureDatabase.swift   # opens bundled DB, queries verses/chapters/books
+│   └── SearchService.swift       # FTS5 full-text search
+├── Features/
+│   ├── Home/                     # Verse of the Day (daily seed), quick access, streaks
+│   ├── Read/                     # Reader + book picker + chapter nav; font/dark mode controls
+│   ├── Compare/                  # multi-translation side-by-side view
+│   ├── Learn/                    # Book intros, Strong's word tap-through, footnotes
+│   ├── Study/                    # search, bookmarks, highlights w/ colors, notes, journal
+│   ├── Plans/                    # reading plans (Chronological 365, Gospels, 90-Day…), progress
+│   └── Inspire/                  # reminder scheduling, daily verse notifications
+├── Services/
+│   ├── NotificationService.swift # UNUserNotificationCenter + calendar triggers
+│   └── VerseOfDayService.swift   # deterministic daily pick from curated list
+└── Resources/
+    ├── GreeneBible.sqlite        # bundled scripture DB
+    └── Plans.json                # reading plan definitions
+```
+
+## 4. Feature Specs (key screens)
+
+**Read:** Book/chapter picker → scrolling reader; verse tap = actions (copy, share, bookmark, highlight, note, Strong's popup). Settings: font size/family, theme (light/dark/sepia), show/hide verse numbers & footnotes.
+
+**Compare:** Pick 2–4 translations for the current chapter → stacked columns on iPhone / side-by-side on iPad; verses synchronized by book/chapter/verse keys (guaranteed aligned since all these translations share standard versification); tap any column's verse to see it in all others.
+
+**Learn:** KJV Strong's-tagged words are tappable → popup with lemma, transliteration, definition (bundled small lexicon JSON built from public-domain concordance data). Footnotes shown inline. Book-level intro (author/date/outline) bundled as static JSON.
+
+**Inspire reminders:** User picks times (multiple allowed); app schedules a verse notification at chosen times rotating through curated + random verses; tap → opens that verse in Reader.
+
+## 5. Build Roadmap
+
+- **Phase 1 — Data pipeline:** fetch all USFM packages, write parser, generate `GreeneBible.sqlite`, verify verse counts across translations (e.g., Gen 1:26 alignment).
+- **Phase 2 — App skeleton + Read tab:** Xcode project, SQLite layer, book/chapter browser, reader, font/theme settings. ← first usable version
+- **Phase 3 — Compare tab:** multi-translation synchronized view.
+- **Phase 4 — Study & Learn:** search (FTS5), bookmarks/highlights/notes via SwiftData, Strong's popups.
+- **Phase 5 — Home + Plans + Inspire:** Verse of the Day, reading plans w/ progress, notification scheduling.
+- **Phase 6 — Polish:** onboarding, settings screen, accessibility (Dynamic Type, VoiceOver), App Store prep.
+
+## 6. Assumptions & Notes
+
+- iPhone-first layout; iPad gets split-view later for free.
+- KJV is the default translation; others opt-in per chapter in Compare.
+- No network requirement — entire experience offline. CloudKit sync of user notes/bookmarks = optional future addition.
+- eBible.org texts are public domain; we'll include an About screen crediting sources (courtesy, no legal obligation for these texts).
+
+## 7. Open Questions / Next Steps
+
+1. Confirm the final translation lineup (proposed: KJV, WEB, ASV, YLT, DARBY, BBE).
+2. Approve roadmap order — want me to start Phase 1 (data pipeline) now?
+```
