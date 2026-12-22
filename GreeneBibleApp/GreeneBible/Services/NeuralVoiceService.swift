@@ -127,10 +127,13 @@ final class NeuralVoiceService {
 
     /// Generates PCM for one text chunk (blocking on `synthQueue`) and plays it.
     /// Called verse-by-verse by SpeechService so highlighting can track progress.
+    /// `onFailed` fires instead of silence when the engine or audio session breaks,
+    /// letting the caller fall back to a voice that always works.
     func speak(text: String, sid: Int = 0, speed: Float = 1.0,
-               onFinished: @escaping () -> Void) {
+               onFinished: @escaping () -> Void,
+               onFailed: (() -> Void)? = nil) {
         #if canImport(SherpaOnnx)
-        guard let wrapper else { onFinished(); return }
+        guard let wrapper else { (onFailed ?? onFinished)(); return }
         generationCounter += 1
         let myGeneration = generationCounter
         synthQueue.async {
@@ -139,7 +142,8 @@ final class NeuralVoiceService {
             DispatchQueue.main.async {
                 // Skip stale results if stop() was called while generating.
                 guard myGeneration == self.generationCounter else { onFinished(); return }
-                Self.play(samples: audio.samples, sampleRate: audio.sampleRate, onFinished: onFinished)
+                Self.play(samples: audio.samples, sampleRate: audio.sampleRate,
+                          onFinished: onFinished, onFailed: onFailed)
             }
         }
         #else
@@ -162,26 +166,55 @@ final class NeuralVoiceService {
     private static let engine = AVAudioEngine()
     private static let playerNode = AVAudioPlayerNode()
     private static var currentBuffer: AVAudioPCMBuffer?
+    private static var playerAttached = false
 
-    private static func play(samples: [Float], sampleRate: Int32, onFinished: @escaping () -> Void) {
-        guard !samples.isEmpty else { onFinished(); return }
-        guard let fmt = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(sampleRate), channels: 1, interleaved: false),
+    /// Ensures the audio session is .playback and active, then the engine running.
+    /// Without an activated session the iPhone routes playback to silence (silent
+    /// switch / no category), which is exactly why generated audio never reached
+    /// the speakers even though synthesis itself worked.
+    private static func ensurePlaybackReady(sampleRate: Double) throws {
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try session.setActive(true)
+
+        if !engine.isRunning {
+            // Attach exactly once — re-attaching the same node throws.
+            if !playerAttached {
+                engine.attach(playerNode)
+                playerAttached = true
+            }
+            let fmt = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sampleRate,
+                                    channels: 1, interleaved: false)!
+            engine.connect(playerNode, to: engine.mainMixerNode, format: fmt)
+            try engine.start()
+        }
+    }
+
+    private static func play(samples: [Float], sampleRate: Int32,
+                             onFinished: @escaping () -> Void,
+                             onFailed: (() -> Void)? = nil) {
+        guard !samples.isEmpty else { (onFailed ?? onFinished)(); return }
+        do {
+            try ensurePlaybackReady(sampleRate: Double(sampleRate))
+        } catch {
+            NSLog("GreeneBible: audio session/engine failed: \(error)")
+            (onFailed ?? onFinished)()
+            return
+        }
+        guard let fmt = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(sampleRate),
+                                      channels: 1, interleaved: false),
               let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(samples.count)),
-              samples.count <= Int(buf.frameCapacity) else { onFinished(); return }
+              samples.count <= Int(buf.frameCapacity) else { (onFailed ?? onFinished)(); return }
         buf.frameLength = AVAudioFrameCount(samples.count)
         if let chan = buf.floatChannelData {
             memcpy(chan[0], samples, MemoryLayout<Float>.size * samples.count)
         }
 
-        if !engine.isRunning {
-            engine.attach(playerNode)
-            engine.connect(playerNode, to: engine.mainMixerNode, format: fmt)
-            try? engine.start()
-        }
         currentBuffer = buf
         playerNode.stop()
         playerNode.scheduleBuffer(buf, at: nil, options: [], completionHandler: onFinished)
-        if !playerNode.isPlaying { playerNode.play() }
+        playerNode.play()
+        NSLog("GreeneBible: neural voice scheduled %d samples @ %d Hz", samples.count, sampleRate)
     }
     #endif
 }

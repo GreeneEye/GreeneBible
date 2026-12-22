@@ -114,6 +114,18 @@ struct AudioPlayerBar: View {
         }
     }
 
+    /// Human-friendly label for a Kokoro speaker id (e.g., "af_heart" → "Female · Heart").
+    private func speakerLabel(_ id: String) -> String {
+        let map: [String: String] = [
+            "af_heart": "Heart", "af_bella": "Bella", "af_nicole": "Nicole", "af_sky": "Sky",
+            "am_adam": "Adam", "am_michael": "Michael", "bf_emma": "Emma", "bf_isabella": "Isabella",
+            "bm_george": "George", "bm_lewis": "Lewis",
+        ]
+        let friendly = map[id.lowercased()] ?? id
+        let prefix = id.hasPrefix("a") ? "Female · " : "Male · "
+        return prefix + friendly
+    }
+
     var body: some View {
         VStack(spacing: 6) {
             if let idx = speech.currentVerseIndex, verses.indices.contains(idx) {
@@ -187,6 +199,24 @@ struct AudioPlayerBar: View {
                                     Spacer()
                                     Image(systemName: speech.useNeuralVoice ? "checkmark.circle.fill" : "circle")
                                         .font(.caption2)
+                                }
+                            }
+                            // 11 Kokoro speakers (af_heart, af_bella, …) — pick the voice.
+                            Section(header: Text("Greene Voice speaker")) {
+                                ForEach(Array(NeuralVoiceService.voiceNames.enumerated()), id: \.offset) { idx, name in
+                                    Button {
+                                        speech.neuralSpeakerIndex = idx
+                                        speech.useNeuralVoice = true
+                                    } label: {
+                                        HStack {
+                                            Text(speakerLabel(name))
+                                            Spacer()
+                                            if speech.neuralSpeakerIndex == idx && speech.useNeuralVoice {
+                                                Image(systemName: "checkmark").font(.caption2)
+                                                    .foregroundStyle(.secondary)
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

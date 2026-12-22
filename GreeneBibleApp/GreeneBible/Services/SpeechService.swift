@@ -140,12 +140,23 @@ final class SpeechService: NSObject, ObservableObject {
         if useNeuralVoice && neuralEngine.isEngineReady {
             // Neural path: synthesize this verse, then continue on completion.
             let text = Self.splitIntoPhrases(verses[index].text).joined(separator: " ")
-            neuralEngine.speak(text: text, sid: neuralSpeakerId, speed: rateToNeuralSpeed(rate)) { [weak self] in
+            neuralEngine.speak(text: text, sid: neuralSpeakerId, speed: rateToNeuralSpeed(rate),
+                               onFinished: { [weak self] in
                 DispatchQueue.main.async {
                     guard let self, self.isSpeaking else { return }
                     self.speakNext(from: index + 1)
                 }
-            }
+            }, onFailed: { [weak self] in
+                // Never leave the user with silence: fall back to the device voice
+                // for this verse (and stop preferring neural until it works again).
+                guard let self, self.isSpeaking else { return }
+                NSLog("GreeneBible: neural synthesis failed — falling back to device voice")
+                self.useNeuralVoice = false
+                // Device voice speaks this verse; its didFinish delegate advances playback.
+                if index < self.verses.count {
+                    self.synthesizer.speak(self.makeUtterance(for: self.verses[index]))
+                }
+            })
         } else {
             synthesizer.speak(makeUtterance(for: verses[index]))
         }
