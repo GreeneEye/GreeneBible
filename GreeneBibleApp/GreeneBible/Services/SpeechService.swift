@@ -185,19 +185,26 @@ final class SpeechService: NSObject, ObservableObject {
                     self.speakNext(from: index + 1)
                 }
             }, onFailed: { [weak self] in
-                // Never leave the user with silence: fall back to the device voice
-                // for this verse (and stop preferring neural until it works again).
+                // Never leave the user with silence: read this ONE verse with the
+                // device voice. Critically, do NOT flip useNeuralVoice off — a single
+                // transient failure (empty audio, session hiccup, generation race)
+                // must not permanently disable Greene Voice for the rest of the session.
                 guard let self, self.isSpeaking else { return }
-                NSLog("GreeneBible: neural synthesis failed — falling back to device voice")
-                self.useNeuralVoice = false
-                // Device voice speaks this verse; its didFinish delegate advances playback.
-                if index < self.verses.count {
-                    self.synthesizer.speak(self.makeUtterance(for: self.verses[index]))
-                }
+                NSLog("GreeneBible: neural synthesis failed for verse \(index) — using device voice for this verse only")
+                self.speakVerseWithDeviceVoice(at: index)
             })
         } else {
             synthesizer.speak(makeUtterance(for: verses[index]))
         }
+    }
+
+    /// Speaks a single verse with the device voice, then continues the chapter on
+    /// completion via the synthesizer's didFinish delegate. Used as the non-destructive
+    /// fallback when Greene Voice can't render one verse — keeps the user's preference intact.
+    private func speakVerseWithDeviceVoice(at index: Int) {
+        guard verses.indices.contains(index) else { finish(); return }
+        let utterance = makeUtterance(for: verses[index])
+        synthesizer.speak(utterance)
     }
 
     /// Neural models prefer rates near 1.0; map the 0.2...0.7 UI range onto it.
