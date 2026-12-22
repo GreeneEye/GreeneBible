@@ -17,7 +17,6 @@ struct SettingsView: View {
                 appearanceSection
                 readingSection
                 audioSection
-                audioSection
 
                 Section(strings.t("Language")) {
                     Picker(strings.t("Language"), selection: $strings.language) {
@@ -140,36 +139,44 @@ struct SettingsView: View {
                     .accessibilityLabel("Reading speed")
             }
 
+            // Greene Voice is the program default and headline option. A toggle turns it
+            // on/off; turning it off falls back to the device voice (never silence).
+            Toggle(isOn: $speech.useNeuralVoice) {
+                Label("Greene Voice (AI)", systemImage: "person.wave.2")
+            }
+
             if !NeuralVoiceService.shared.isEngineReady {
                 Button {
                     Task { await downloadGreeneVoice() }
                 } label: {
                     HStack {
-                        Label(speech.neuralDownloadProgress != nil ? "Downloading model…" : "Download Greene Voice (AI)",
-                              systemImage: "person.wave.2")
+                        Label(speech.neuralDownloadProgress != nil ? "Downloading model…" : "Download Greene Voice model",
+                              systemImage: "arrow.down.circle")
                         if speech.neuralDownloadProgress != nil { Spacer(); ProgressView().scaleEffect(0.7) }
                     }
                 }
                 .disabled(speech.neuralDownloadProgress != nil)
-            } else {
-                Toggle("Use Greene Voice (AI)", isOn: $speech.useNeuralVoice)
-
-                if speech.useNeuralVoice {
-                    Picker("Greene Voice speaker", selection: $speech.neuralSpeakerIndex) {
-                        ForEach(Array(NeuralVoiceService.voiceNames.enumerated()), id: \.offset) { idx, name in
-                            Text(AudioSettingsHelpers.speakerLabel(name)).tag(idx)
-                        }
+            } else if speech.useNeuralVoice {
+                // Speaker picker for the active Greene Voice — tapping plays a preview clip.
+                Picker("Speaker", selection: Binding(
+                    get: { speech.neuralSpeakerIndex },
+                    set: { idx in speech.neuralSpeakerIndex = idx; speech.previewNeuralSpeaker(idx) })) {
+                    ForEach(Array(NeuralVoiceService.voiceNames.enumerated()), id: \.offset) { idx, name in
+                        Text(AudioSettingsHelpers.speakerLabel(name)).tag(idx)
                     }
                 }
+                .pickerStyle(.menu)
+            }
 
-                Picker("Device voice", selection: Binding(
-                    get: { speech.voiceIdentifier ?? "" },
-                    set: { if !$0.isEmpty { speech.useNeuralVoice = false; speech.setVoice(identifier: $0) } })) {
-                    ForEach(SpeechService.englishVoices, id: \.identifier) { v in
-                        Text("\(v.name) · \(SpeechService.tierLabel(for: v))").tag(v.identifier)
-                    }
+            // Device voices remain selectable as a fallback; each choice plays a sample.
+            Picker("Device voice", selection: Binding(
+                get: { speech.voiceIdentifier ?? "" },
+                set: { id in if !id.isEmpty { speech.setVoice(identifier: id); speech.previewVoice(identifier: id) } })) {
+                ForEach(SpeechService.englishVoices, id: \.identifier) { v in
+                    Text("\(v.name) · \(SpeechService.tierLabel(for: v))").tag(v.identifier)
                 }
             }
+            .pickerStyle(.menu)
         }
     }
 

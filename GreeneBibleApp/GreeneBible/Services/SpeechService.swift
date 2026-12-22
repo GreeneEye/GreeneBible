@@ -83,10 +83,48 @@ final class SpeechService: NSObject, ObservableObject {
 
     // MARK: - Playback control
 
-    /// Which engine renders speech: built-in AVSpeechSynthesizer (default, always
-    /// available) or on-device neural Kokoro via sherpa-onnx (downloaded once).
-    @Published var useNeuralVoice: Bool = UserDefaults.standard.bool(forKey: "gb.useNeuralVoice") {
+    /// Which engine renders speech: on-device neural Kokoro via sherpa-onnx is the
+    /// program default ("Greene Voice"); built-in AVSpeechSynthesizer is the fallback.
+    /// Defaults to ON for fresh installs (never persisted as false unless user chose it).
+    @Published var useNeuralVoice: Bool = UserDefaults.standard.object(forKey: "gb.useNeuralVoice") == nil
+        ? true
+        : UserDefaults.standard.bool(forKey: "gb.useNeuralVoice") {
         didSet { UserDefaults.standard.set(useNeuralVoice, forKey: "gb.useNeuralVoice") }
+    }
+
+    // MARK: - Voice preview clips
+
+    /// Short phrase spoken as an audible sample whenever the user picks a voice,
+    /// so they can hear it before committing to it.
+    static let previewPhrase = "This is how I will read the Scriptures aloud to you."
+
+    /// Plays a device (AVSpeechSynthesizer) sample in the given voice. Cancels any
+    /// clip currently playing so previews don't overlap. Used by the Device-voice picker.
+    func previewVoice(identifier: String?) {
+        synthesizer.stopSpeaking(at: .immediate)   // never stack two clips
+        guard let voice = identifier.flatMap({ AVSpeechSynthesisVoice(identifier: $0) })
+                ?? Self.englishVoices.first else { return }
+        // Ensure an active playback session so the sample is audible on-device
+        // (mirrors what the neural engine does in ensurePlaybackReady).
+        try? AVAudioSession.sharedInstance().setActive(true, options: [.notifyOthersOnDeactivation])
+        let u = AVSpeechUtterance(string: Self.previewPhrase)
+        u.voice = voice
+        u.rate = rate > 0 ? rate : 0.45
+        u.pitchMultiplier = pitchMultiplier
+        synthesizer.speak(u)
+    }
+
+    /// Plays a neural (Greene Voice) sample for the chosen speaker. Falls back to the
+    /// device-voice preview if the engine isn't ready yet. Used by the Greene-Voice picker.
+    func previewNeuralSpeaker(_ index: Int) {
+        guard NeuralVoiceService.shared.isEngineReady else {
+            previewVoice(identifier: voiceIdentifier)
+            return
+        }
+        NeuralVoiceService.shared.speak(text: Self.previewPhrase, sid: index, speed: 1.0,
+                                         onFinished: {}, onFailed: { [weak self] in
+                                            self?.previewVoice(identifier: nil)
+                                        })
     }
 
     /// Progress of the neural model download (0...1); nil when not downloading.

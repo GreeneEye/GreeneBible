@@ -66,7 +66,7 @@
 		4307B08ECDF1732CF29424C6 /* FontBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontBrowserView.swift; sourceTree = "<group>"; };
 		4F4142709EC5FF133D6BD95C /* StudySections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySections.swift; sourceTree = "<group>"; };
 		53C14D6D9C468C2A003C8473 /* StrongsBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrongsBrowserView.swift; sourceTree = "<group>"; };
-		543BDA9B90FF6FA2569AC480 /* SherpaOnnxLocal */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SherpaOnnxLocal; path = SherpaOnnxLocal; sourceTree = SOURCE_ROOT; };
+		543BDA9B90FF6FA2569AC480 /* SherpaOnnxLocal */ = {isa = PBXFileReference; lastKnownFileType = folder; path = SherpaOnnxLocal; sourceTree = SOURCE_ROOT; };
 		634A8B071BDC194B77451294 /* VerseOfDayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseOfDayService.swift; sourceTree = "<group>"; };
 		635D1ACC19DFDEB5E679FE67 /* ReadingPrefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingPrefs.swift; sourceTree = "<group>"; };
 		6F0506BB5B7419E242C86300 /* SearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchService.swift; sourceTree = "<group>"; };
@@ -78,7 +78,7 @@
 		B8DC688927350E5F82220A9E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		BDD04C443DD64A4448373F19 /* PlanCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanCatalogService.swift; sourceTree = "<group>"; };
 		C1B84E493D432A31ED34E590 /* strongs.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = strongs.json; sourceTree = "<group>"; };
-		CD9FBEB27EBEE39541E0ED8A /* GreeneBible.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GreeneBible.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD9FBEB27EBEE39541E0ED8A /* GreeneBible.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GreeneBible.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CEA87786B3ABBEFB341016F4 /* StudyTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyTabView.swift; sourceTree = "<group>"; };
 		D011C740CBCB06C3F59CE552 /* NeuralVoiceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeuralVoiceService.swift; sourceTree = "<group>"; };
 		D2D00DB1983D7C556F8F0415 /* PlansTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansTabView.swift; sourceTree = "<group>"; };
@@ -305,7 +305,6 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					15207B00201AFE90587DD62D = {
-						DevelopmentTeam = 339M4M39UM;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -397,12 +396,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = Z6VTP678N8;
 				INFOPLIST_FILE = GreeneBible/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = "$(inherited) -lc++";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.greeneye.greenebible;
 				PRODUCT_NAME = GreeneBible;
 				SDKROOT = iphoneos;
@@ -548,12 +551,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = Z6VTP678N8;
 				INFOPLIST_FILE = GreeneBible/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				OTHER_LDFLAGS = "$(inherited) -lc++";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lc++",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.greeneye.greenebible;
 				PRODUCT_NAME = GreeneBible;
 				SDKROOT = iphoneos;
