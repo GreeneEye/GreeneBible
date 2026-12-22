@@ -193,7 +193,83 @@ final class NeuralVoiceService: ObservableObject {
         #endif
     }
 
-    /// Stops any in-flight neural playback and invalidates pending generations.
+    // MARK: - Lookahead synthesis (removes the inter-verse pause)
+
+    /// A synthesized-but-not-yet-played clip, waiting in the lookahead buffer.
+    struct PreparedVerse {
+        let samples: [Float]
+        let sampleRate: Int32
+        /// Identity of what was synthesized (text + speaker + speed). A warm clip is
+        /// only accepted when the caller wants exactly this verse — a mismatch drops
+        /// the stale buffer instead of ever playing the wrong audio.
+        let key: String
+    }
+
+    /// Stable cache key for one synthesis request.
+    static func clipKey(text: String, sid: Int, speed: Float) -> String {
+        "\(sid)|\(speed)|\(text)"
+    }
+
+    /// One-entry lookahead buffer for the NEXT verse's audio. Kokoro synthesis takes
+    /// ~0.5–2s per verse; generating it on-demand between verses creates a long silence.
+    /// Instead, SpeechService calls `prepareNext(...)` while the current verse plays,
+    /// so playback can chain with (near) zero gap when the buffer is warm.
+    private var prepared: PreparedVerse?
+    private let preparedLock = NSLock()
+
+    /// Synthesize `text` into the lookahead buffer WITHOUT playing it. Runs on the
+    /// synth queue so it overlaps audio playback of the current verse instead of
+    /// blocking the next one.
+    func prepareNext(text: String, sid: Int, speed: Float) {
+        #if canImport(SherpaOnnx)
+        guard let wrapper else { return }
+        let key = Self.clipKey(text: text, sid: sid, speed: speed)
+        synthQueue.async {
+            let config = SherpaOnnxGenerationConfigSwift(silenceScale: 0.25, speed: speed, sid: sid)
+            let audio = wrapper.generateWithConfig(text: text, config: config, callback: nil, arg: nil)
+            guard !audio.samples.isEmpty else { return }
+            self.preparedLock.lock()
+            self.prepared = PreparedVerse(samples: audio.samples, sampleRate: audio.sampleRate, key: key)
+            self.preparedLock.unlock()
+        }
+        #endif
+    }
+
+    /// Hand back a warmed-up clip ONLY if it matches what the caller needs next.
+    /// A mismatch (stale from an earlier verse/speaker/speed) drops the buffer and
+    /// returns nil so playback falls back to normal on-demand synthesis — wrong
+    /// audio is never played by accident.
+    func takePrepared(matchingText text: String, sid: Int, speed: Float) -> PreparedVerse? {
+        let key = Self.clipKey(text: text, sid: sid, speed: speed)
+        preparedLock.lock()
+        defer { preparedLock.unlock() }
+        guard let clip = prepared, clip.key == key else {
+            prepared = nil   // stale — discard rather than risk a mismatch later
+            return nil
+        }
+        prepared = nil
+        return clip
+    }
+
+    /// Clear the lookahead buffer (e.g. on stop/jump) so nothing stale survives.
+    func clearPrepared() {
+        preparedLock.lock()
+        prepared = nil
+        preparedLock.unlock()
+    }
+
+    /// Play an already-synthesized clip from the lookahead buffer immediately.
+    func play(_ clip: PreparedVerse, onFinished: @escaping () -> Void,
+              onFailed: (() -> Void)? = nil) {
+        #if canImport(SherpaOnnx)
+        Self.play(samples: clip.samples, sampleRate: clip.sampleRate,
+                  onFinished: onFinished, onFailed: onFailed)
+        #else
+        (onFailed ?? onFinished)()
+        #endif
+    }
+
+    /// Stop any in-flight neural playback and invalidate pending generations.
     func stopSpeaking() {
         generationCounter += 1
         DispatchQueue.main.async {

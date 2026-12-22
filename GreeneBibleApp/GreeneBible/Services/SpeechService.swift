@@ -173,25 +173,53 @@ final class SpeechService: NSObject, ObservableObject {
         onActiveVerseChanged?(index)
 
         if useNeuralVoice && neuralEngine.isEngineReady {
-            // Neural path: synthesize this verse, then continue on completion.
             let text = Self.splitIntoPhrases(verses[index].text).joined(separator: " ")
-            neuralEngine.speak(text: text, sid: neuralSpeakerId, speed: rateToNeuralSpeed(rate),
-                               onFinished: { [weak self] in
-                DispatchQueue.main.async {
-                    guard let self, self.isSpeaking else { return }
-                    self.speakNext(from: index + 1)
-                }
-            }, onFailed: { [weak self] in
-                // Never leave the user with silence: read this ONE verse with the
-                // device voice. Critically, do NOT flip useNeuralVoice off — a single
-                // transient failure (empty audio, session hiccup, generation race)
-                // must not permanently disable Greene Voice for the rest of the session.
-                guard let self, self.isSpeaking else { return }
-                NSLog("GreeneBible: neural synthesis failed for verse \(index) — using device voice for this verse only")
-                self.speakVerseWithDeviceVoice(at: index)
-            })
+            let speed = rateToNeuralSpeed(rate)
+            let sid = neuralSpeakerId
+
+            // 1) CONSUME FIRST: if the previous verse's playback warmed this verse's
+            //    audio (prepareNext ran while it played), start instantly — no wait.
+            if let clip = neuralEngine.takePrepared(matchingText: text, sid: sid, speed: speed) {
+                neuralEngine.play(clip, onFinished: advanceCallback(index), onFailed: deviceFallbackCallback(index))
+                prepareAheadIfNeeded(from: index, speed: speed, sid: sid)
+                return
+            }
+
+            // 2) Cold buffer (first verse, jump, stale clip): synthesize now.
+            neuralEngine.speak(text: text, sid: sid, speed: speed,
+                               onFinished: advanceCallback(index), onFailed: deviceFallbackCallback(index))
+            prepareAheadIfNeeded(from: index, speed: speed, sid: sid)
         } else {
             synthesizer.speak(makeUtterance(for: verses[index]))
+        }
+    }
+
+    /// Warm the NEXT verse's audio while THIS one plays. Called AFTER consuming any
+    /// warmed clip for the current verse — ordering matters: prepping too early would
+    /// overwrite the very buffer we're about to use.
+    private func prepareAheadIfNeeded(from index: Int, speed: Float, sid: Int) {
+        guard index + 1 < verses.count else { return }
+        let nextText = Self.splitIntoPhrases(verses[index + 1].text).joined(separator: " ")
+        neuralEngine.prepareNext(text: nextText, sid: sid, speed: speed)
+    }
+
+    /// Shared "verse finished → continue chapter" callback.
+    private func advanceCallback(_ index: Int) -> () -> Void {
+        { [weak self] in
+            DispatchQueue.main.async {
+                guard let self, self.isSpeaking else { return }
+                self.speakNext(from: index + 1)
+            }
+        }
+    }
+
+    /// Shared failure callback: read just THIS verse with the device voice and keep
+    /// Greene Voice enabled — a transient glitch must never disable it for good.
+    private func deviceFallbackCallback(_ index: Int) -> (() -> Void)? {
+        { [weak self] in
+            guard let self, self.isSpeaking else { return }
+            NSLog("GreeneBible: neural synthesis failed for verse \(index) — using device voice for this verse only")
+            self.speakVerseWithDeviceVoice(at: index)
         }
     }
 
@@ -248,6 +276,7 @@ final class SpeechService: NSObject, ObservableObject {
     func stop() {
         synthesizer.stopSpeaking(at: .immediate)
         NeuralVoiceService.shared.stopSpeaking()
+        NeuralVoiceService.shared.clearPrepared()
         isSpeaking = false
         isPaused = false
         currentVerseIndex = nil
