@@ -148,28 +148,21 @@ struct SettingsView: View {
                 Label("Greene Voice (AI)", systemImage: "person.wave.2")
             }
 
-            // Engine state machine, driven by observed `neural` so the UI refreshes
-            // when loading finishes or fails:
-            //   not downloaded  → Download button
-            //   building        → spinner
-            //   ready           → speaker picker (each tap plays a preview)
-            //   failed          → Retry / Re-download button
+            // Engine state machine — the voice model is BUNDLED in the app now, so
+            // there is no download step at all. Just prepare (build) then speak.
             if neural.isBuildingEngine {
                 HStack(spacing: 8) {
                     ProgressView()
                     Text("Preparing Greene Voice…").foregroundStyle(.secondary).font(.caption)
                 }
             } else if !neural.isEngineReady {
+                // Rare failure path (e.g. model failed to load): offer a local retry,
+                // which re-reads the bundled files — still no download involved.
                 Button {
-                    Task { await downloadGreeneVoice() }
+                    NeuralVoiceService.shared.bootstrap()
                 } label: {
-                    HStack {
-                        Label(neural.engineFailed ? "Retry / Re-download Greene Voice" : "Download Greene Voice",
-                              systemImage: neural.engineFailed ? "arrow.triangle.2.circlepath" : "arrow.down.circle")
-                        if speech.neuralDownloadProgress != nil { Spacer(); ProgressView().scaleEffect(0.7) }
-                    }
+                    Label("Try Greene Voice again", systemImage: "arrow.triangle.2.circlepath")
                 }
-                .disabled(speech.neuralDownloadProgress != nil)
             } else if speech.useNeuralVoice {
                 // Speaker picker for the active Greene Voice — tapping plays a preview clip.
                 Picker("Speaker", selection: Binding(
@@ -191,12 +184,6 @@ struct SettingsView: View {
                 }
             }
             .pickerStyle(.menu)
-        }
-    }
-
-    private func downloadGreeneVoice() async {
-        await withCheckedContinuation { cont in
-            speech.downloadNeuralVoice { _ in cont.resume() }
         }
     }
 

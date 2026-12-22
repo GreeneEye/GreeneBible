@@ -44,11 +44,31 @@ final class NeuralVoiceService: ObservableObject {
 
     // MARK: - Engine lifecycle
 
-    /// Call at launch: if the model pack is already on disk, build the engine
-    /// off-main (loading a 134 MB model must never block the UI).
+    /// Locate a bundled model-pack file inside the app (VoiceModel/ subfolder,
+    /// with a root-level fallback). Bundled = zero download for every user.
+    private func bundledPackFile(_ name: String) -> URL? {
+        if let u = Bundle.main.url(forResource: (name as NSString).deletingPathExtension,
+                                   withExtension: (name as NSString).pathExtension,
+                                   subdirectory: "VoiceModel") { return u }
+        return Bundle.main.url(forResource: (name as NSString).deletingPathExtension,
+                               withExtension: (name as NSString).pathExtension)
+    }
+
+    /// Call at launch: prefer the BUNDLED pack (ships in every build — no download),
+    /// fall back to a previously downloaded Application Support copy, then build.
     func bootstrap() {
-        guard FileManager.default.fileExists(atPath: modelDir.appendingPathComponent("model.int8.onnx").path) else { return }
-        DispatchQueue.global(qos: .userInitiated).async { self.buildEngine() }
+        // 1) Bundled model pack: load directly from the app bundle, never copy.
+        if let bundledModel = bundledPackFile("model.int8.onnx") {
+            let dir = bundledModel.deletingLastPathComponent()
+            DispatchQueue.global(qos: .userInitiated).async { self.buildEngine(dirOverride: dir) }
+            return
+        }
+        // 2) Legacy fallback: packs downloaded by users before bundling existed.
+        if FileManager.default.fileExists(atPath: modelDir.appendingPathComponent("model.int8.onnx").path) {
+            DispatchQueue.global(qos: .userInitiated).async { self.buildEngine(dirOverride: self.modelDir) }
+            return
+        }
+        // 3) Nothing available (shouldn't happen — the pack is bundled in every build).
     }
 
     private var modelDir: URL {
@@ -56,13 +76,15 @@ final class NeuralVoiceService: ObservableObject {
         return base.appendingPathComponent("GreeneVoice", isDirectory: true)
     }
 
-    private func buildEngine(_ completion: ((Bool) -> Void)? = nil) {
+    /// Build the TTS engine from files in `dir` (bundle path or legacy download dir).
+    private func buildEngine(_ completion: ((Bool) -> Void)? = nil, dirOverride: URL? = nil) {
         #if canImport(SherpaOnnx)
+        let dir = dirOverride ?? modelDir
         let kokoro = sherpaOnnxOfflineTtsKokoroModelConfig(
-            model: modelDir.appendingPathComponent("model.int8.onnx").path,
-            voices: modelDir.appendingPathComponent("voices.bin").path,
-            tokens: modelDir.appendingPathComponent("tokens.txt").path,
-            lexicon: modelDir.appendingPathComponent("lexicon-en-us.txt").path)
+            model: dir.appendingPathComponent("model.int8.onnx").path,
+            voices: dir.appendingPathComponent("voices.bin").path,
+            tokens: dir.appendingPathComponent("tokens.txt").path,
+            lexicon: dir.appendingPathComponent("lexicon-en-us.txt").path)
         let modelConfig = sherpaOnnxOfflineTtsModelConfig(kokoro: kokoro, numThreads: 2, debug: 0)
         var ttsConfig = sherpaOnnxOfflineTtsConfig(model: modelConfig)
         let built = SherpaOnnxOfflineTtsWrapper(config: &ttsConfig)
@@ -72,7 +94,7 @@ final class NeuralVoiceService: ObservableObject {
             self.wrapper = ok ? built : nil
             self.isEngineReady = ok
             self.engineFailed = !ok
-            NSLog("GreeneBible: neural engine build \(ok ? "SUCCEEDED" : "FAILED (null tts pointer)")")
+            NSLog("GreeneBible: neural engine build \(ok ? "SUCCEEDED" : "FAILED (null tts pointer)") from \(dir.lastPathComponent)")
             completion?(ok)
         }
         #else

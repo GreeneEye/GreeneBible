@@ -30,3 +30,7 @@ GreeneBibleApp/SherpaOnnxLocal/Binary/*.xcframework/
 
 # SwiftPM local package user data
 **/.swiftpm/xcode/xcuserdata/
+
+# Neural voice model pack (139 MB — bundled into the app at build time, but far
+# too large for a git push; re-fetch with tools/fetch_voice_pack.sh from release v0.2.0)
+GreeneBibleApp/GreeneBible/Resources/VoiceModel/

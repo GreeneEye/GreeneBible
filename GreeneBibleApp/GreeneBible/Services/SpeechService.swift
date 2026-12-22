@@ -127,9 +127,6 @@ final class SpeechService: NSObject, ObservableObject {
                                         })
     }
 
-    /// Progress of the neural model download (0...1); nil when not downloading.
-    @Published var neuralDownloadProgress: Double?
-
     private var neuralEngine: NeuralVoiceService { .shared }
 
     /// Speak the given verses starting at `startIndex` (verse-by-verse queue).
@@ -217,21 +214,6 @@ final class SpeechService: NSObject, ObservableObject {
         didSet { UserDefaults.standard.set(neuralSpeakerIndex, forKey: "gb.neuralSpeaker") }
     }
     private var neuralSpeakerId: Int { max(0, min(neuralSpeakerIndex, NeuralVoiceService.voiceNames.count - 1)) }
-
-    /// Starts downloading the neural model pack; reports progress via
-    /// `neuralDownloadProgress` and flips `useNeuralVoice` on success.
-    func downloadNeuralVoice(completion: @escaping (Bool) -> Void) {
-        neuralDownloadProgress = 0
-        NeuralVoiceService.shared.downloadPack(onProgress: { [weak self] p in
-            DispatchQueue.main.async { self?.neuralDownloadProgress = p }
-        }, onDone: { ok in
-            DispatchQueue.main.async {
-                self.neuralDownloadProgress = nil
-                if ok { self.useNeuralVoice = true }
-                completion(ok)
-            }
-        })
-    }
 
     func pause() {
         guard synthesizer.isSpeaking else { return }
