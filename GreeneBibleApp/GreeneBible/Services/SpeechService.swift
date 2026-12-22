@@ -83,6 +83,17 @@ final class SpeechService: NSObject, ObservableObject {
 
     // MARK: - Playback control
 
+    /// Which engine renders speech: built-in AVSpeechSynthesizer (default, always
+    /// available) or on-device neural Kokoro via sherpa-onnx (downloaded once).
+    @Published var useNeuralVoice: Bool = UserDefaults.standard.bool(forKey: "gb.useNeuralVoice") {
+        didSet { UserDefaults.standard.set(useNeuralVoice, forKey: "gb.useNeuralVoice") }
+    }
+
+    /// Progress of the neural model download (0...1); nil when not downloading.
+    @Published var neuralDownloadProgress: Double?
+
+    private var neuralEngine: NeuralVoiceService { .shared }
+
     /// Speak the given verses starting at `startIndex` (verse-by-verse queue).
     func playChapter(_ vv: [Verse], fromIndex start: Int = 0) {
         guard !vv.isEmpty else { return }
@@ -125,7 +136,45 @@ final class SpeechService: NSObject, ObservableObject {
         guard isSpeaking, index < verses.count else { finish(); return }
         currentVerseIndex = index
         onActiveVerseChanged?(index)
-        synthesizer.speak(makeUtterance(for: verses[index]))
+
+        if useNeuralVoice && neuralEngine.isEngineReady {
+            // Neural path: synthesize this verse, then continue on completion.
+            let text = Self.splitIntoPhrases(verses[index].text).joined(separator: " ")
+            neuralEngine.speak(text: text, sid: neuralSpeakerId, speed: rateToNeuralSpeed(rate)) { [weak self] in
+                DispatchQueue.main.async {
+                    guard let self, self.isSpeaking else { return }
+                    self.speakNext(from: index + 1)
+                }
+            }
+        } else {
+            synthesizer.speak(makeUtterance(for: verses[index]))
+        }
+    }
+
+    /// Neural models prefer rates near 1.0; map the 0.2...0.7 UI range onto it.
+    private func rateToNeuralSpeed(_ uiRate: Float) -> Float {
+        max(0.6, min(1.6, uiRate * 2.4))
+    }
+
+    /// Selected neural speaker (persisted), defaulting to the first voice.
+    @Published var neuralSpeakerIndex: Int = UserDefaults.standard.integer(forKey: "gb.neuralSpeaker") {
+        didSet { UserDefaults.standard.set(neuralSpeakerIndex, forKey: "gb.neuralSpeaker") }
+    }
+    private var neuralSpeakerId: Int { max(0, min(neuralSpeakerIndex, NeuralVoiceService.voiceNames.count - 1)) }
+
+    /// Starts downloading the neural model pack; reports progress via
+    /// `neuralDownloadProgress` and flips `useNeuralVoice` on success.
+    func downloadNeuralVoice(completion: @escaping (Bool) -> Void) {
+        neuralDownloadProgress = 0
+        NeuralVoiceService.shared.downloadPack(onProgress: { [weak self] p in
+            DispatchQueue.main.async { self?.neuralDownloadProgress = p }
+        }, onDone: { ok in
+            DispatchQueue.main.async {
+                self.neuralDownloadProgress = nil
+                if ok { self.useNeuralVoice = true }
+                completion(ok)
+            }
+        })
     }
 
     func pause() {
@@ -142,6 +191,7 @@ final class SpeechService: NSObject, ObservableObject {
 
     func stop() {
         synthesizer.stopSpeaking(at: .immediate)
+        NeuralVoiceService.shared.stopSpeaking()
         isSpeaking = false
         isPaused = false
         currentVerseIndex = nil

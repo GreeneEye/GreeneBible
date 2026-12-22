@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2233DE8676C298C013050B94 /* NeuralVoiceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D011C740CBCB06C3F59CE552 /* NeuralVoiceService.swift */; };
 		2A53965191C2018A66B2FA2E /* HopeQuoteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3015E4EFB65DA9FFC281F970 /* HopeQuoteService.swift */; };
 		33EE884D27937D9B643E48AE /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9861D81FEB2B213D667FFF5B /* SpeechService.swift */; };
 		3694E9BDB75BEF6EBC3595C1 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 286487D16F3061C2DE96B436 /* AppRouter.swift */; };
@@ -17,6 +18,7 @@
 		602BC53F76CD24E1924BEE55 /* UserLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAE9D03D7A12A8E184254924 /* UserLibrary.swift */; };
 		64BDCF74BBA692A06DA0C4D2 /* ReadingPrefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635D1ACC19DFDEB5E679FE67 /* ReadingPrefs.swift */; };
 		675DA165B5A6F27DEA127315 /* PlanCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD04C443DD64A4448373F19 /* PlanCatalogService.swift */; };
+		689CE34DF383EE5B6912C858 /* SherpaOnnx in Frameworks */ = {isa = PBXBuildFile; productRef = 7022CD67E92C4BF1B90183B9 /* SherpaOnnx */; };
 		717BBCD20C677B5AA91154A9 /* PlanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD568697F2CE06930E477E6A /* PlanModels.swift */; };
 		7816DB8BA50CF9EBBDAF8613 /* StudyTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA87786B3ABBEFB341016F4 /* StudyTabView.swift */; };
 		781916B98DE3C49B780C95D4 /* StudySections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F4142709EC5FF133D6BD95C /* StudySections.swift */; };
@@ -60,6 +62,7 @@
 		3C2CDB72B587501A1045B1A8 /* ScriptureDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptureDatabase.swift; sourceTree = "<group>"; };
 		4F4142709EC5FF133D6BD95C /* StudySections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySections.swift; sourceTree = "<group>"; };
 		53C14D6D9C468C2A003C8473 /* StrongsBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrongsBrowserView.swift; sourceTree = "<group>"; };
+		543BDA9B90FF6FA2569AC480 /* SherpaOnnxLocal */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SherpaOnnxLocal; path = SherpaOnnxLocal; sourceTree = SOURCE_ROOT; };
 		61A1BFA3DD652199AA8164AB /* TypographySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypographySheet.swift; sourceTree = "<group>"; };
 		634A8B071BDC194B77451294 /* VerseOfDayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseOfDayService.swift; sourceTree = "<group>"; };
 		635D1ACC19DFDEB5E679FE67 /* ReadingPrefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingPrefs.swift; sourceTree = "<group>"; };
@@ -73,6 +76,7 @@
 		C1B84E493D432A31ED34E590 /* strongs.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = strongs.json; sourceTree = "<group>"; };
 		CD9FBEB27EBEE39541E0ED8A /* GreeneBible.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GreeneBible.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CEA87786B3ABBEFB341016F4 /* StudyTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyTabView.swift; sourceTree = "<group>"; };
+		D011C740CBCB06C3F59CE552 /* NeuralVoiceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeuralVoiceService.swift; sourceTree = "<group>"; };
 		D2D00DB1983D7C556F8F0415 /* PlansTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansTabView.swift; sourceTree = "<group>"; };
 		D393AD86EF184FFC5F71A724 /* GreeneBibleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreeneBibleApp.swift; sourceTree = "<group>"; };
 		D6B2415FC9DDF01E21167D6A /* TranslationLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationLibrary.swift; sourceTree = "<group>"; };
@@ -83,11 +87,23 @@
 		FD568697F2CE06930E477E6A /* PlanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanModels.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		D1CC850D5C311CD22FC4A3C0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				689CE34DF383EE5B6912C858 /* SherpaOnnx in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
 		016CAD17A4B3FB4CEBC0151D = {
 			isa = PBXGroup;
 			children = (
 				027F20AB80002D4D8660FDE8 /* GreeneBible */,
+				79D31076A3A278381997CE53 /* Packages */,
 				DFD2A16B0B65D8DA94E60885 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -156,6 +172,14 @@
 			path = Compare;
 			sourceTree = "<group>";
 		};
+		79D31076A3A278381997CE53 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				543BDA9B90FF6FA2569AC480 /* SherpaOnnxLocal */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
 		97AE64E1573EC6600F13931E /* Plans */ = {
 			isa = PBXGroup;
 			children = (
@@ -190,6 +214,7 @@
 			children = (
 				060B699414F89B4D73E18E56 /* AppStrings.swift */,
 				3015E4EFB65DA9FFC281F970 /* HopeQuoteService.swift */,
+				D011C740CBCB06C3F59CE552 /* NeuralVoiceService.swift */,
 				B8DC688927350E5F82220A9E /* NotificationService.swift */,
 				BDD04C443DD64A4448373F19 /* PlanCatalogService.swift */,
 				6F0506BB5B7419E242C86300 /* SearchService.swift */,
@@ -247,6 +272,7 @@
 			buildPhases = (
 				2EA5035E976E4AA1806475B8 /* Sources */,
 				9827463514FE68C9CD68D3F8 /* Resources */,
+				D1CC850D5C311CD22FC4A3C0 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -254,6 +280,7 @@
 			);
 			name = GreeneBible;
 			packageProductDependencies = (
+				7022CD67E92C4BF1B90183B9 /* SherpaOnnx */,
 			);
 			productName = GreeneBible;
 			productReference = CD9FBEB27EBEE39541E0ED8A /* GreeneBible.app */;
@@ -283,6 +310,9 @@
 			);
 			mainGroup = 016CAD17A4B3FB4CEBC0151D;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9AAE9A5A85ABDF7577BBE0ED /* XCLocalSwiftPackageReference "SherpaOnnxLocal" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DFD2A16B0B65D8DA94E60885 /* Products */;
 			projectDirPath = "";
@@ -320,6 +350,7 @@
 				FBF753AEE5E34F28E9A0CCAC /* GreeneBibleApp.swift in Sources */,
 				2A53965191C2018A66B2FA2E /* HopeQuoteService.swift in Sources */,
 				41B4A249411D9F386AB023A0 /* InspireTabView.swift in Sources */,
+				2233DE8676C298C013050B94 /* NeuralVoiceService.swift in Sources */,
 				3D8D67046A224B020219DA86 /* NotificationService.swift in Sources */,
 				5010FE22FE7AFD286A37C1D8 /* OnboardingView.swift in Sources */,
 				675DA165B5A6F27DEA127315 /* PlanCatalogService.swift in Sources */,
@@ -359,6 +390,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				OTHER_LDFLAGS = "$(inherited) -lc++";
 				PRODUCT_BUNDLE_IDENTIFIER = com.greeneye.greenebible;
 				PRODUCT_NAME = GreeneBible;
 				SDKROOT = iphoneos;
@@ -509,6 +541,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				OTHER_LDFLAGS = "$(inherited) -lc++";
 				PRODUCT_BUNDLE_IDENTIFIER = com.greeneye.greenebible;
 				PRODUCT_NAME = GreeneBible;
 				SDKROOT = iphoneos;
@@ -538,6 +571,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9AAE9A5A85ABDF7577BBE0ED /* XCLocalSwiftPackageReference "SherpaOnnxLocal" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SherpaOnnxLocal;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7022CD67E92C4BF1B90183B9 /* SherpaOnnx */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SherpaOnnx;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 92C5120966FBCAD8AE63362C /* Project object */;
 }

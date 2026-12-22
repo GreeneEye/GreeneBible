@@ -5,6 +5,15 @@ options:
     iOS: "17.0"
   createIntermediateGroups: true
 
+# sherpa-onnx: offline neural TTS engine (Kokoro voices).
+# Vendored locally because the upstream SPM package declares a macOS
+# onnxruntime binaryTarget whose zip contains symlinks SPM cannot extract —
+# this breaks resolution even for iOS-only builds. The local package ships
+# prebuilt iOS xcframeworks + the Apache-2.0 Swift wrapper, no remote deps.
+packages:
+  SherpaOnnxLocal:
+    path: SherpaOnnxLocal
+
 settings:
   base:
     SWIFT_VERSION: "5.9"
@@ -37,6 +46,10 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.greeneye.greenebible
         PRODUCT_NAME: GreeneBible
+        OTHER_LDFLAGS: $(inherited) -lc++
+    dependencies:
+      - package: SherpaOnnxLocal
+        product: SherpaOnnx
 
 schemes:
   GreeneBible:

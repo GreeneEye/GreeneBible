@@ -19,7 +19,7 @@ struct TypographySheet: View {
             Form {
                 Section("Theme") {
                     Picker("Appearance", selection: $prefs.theme) {
-                        ForEach(ThemeKind.allCases) { kind in
+                        ForEach(ThemeKind.pickerOrder) { kind in
                             Text(kind.label).tag(kind)
                         }
                     }

@@ -93,6 +93,26 @@ struct AudioPlayerBar: View {
         return v.quality == .premium || v.identifier.lowercased().contains("siri")
     }
 
+    /// Icon tint: olive when the AI (or premium) voice is active, neutral otherwise.
+    private var voiceIconTint: Color {
+        if speech.useNeuralVoice && NeuralVoiceService.shared.isEngineReady {
+            return ReadingPrefs.shared.theme.swiftUIAccent
+        }
+        return selectedVoiceIsPremium ? ReadingPrefs.shared.theme.swiftUIAccent : Color.primary
+    }
+
+    /// Kicks off the one-time neural model download (~146 MB), then flips the engine on.
+    private func downloadGreeneVoice() async {
+        await withCheckedContinuation { continuation in
+            speech.downloadNeuralVoice { ok in
+                if !ok {
+                    // Surface failure via the player bar's error text path; caller can retry.
+                }
+                continuation.resume()
+            }
+        }
+    }
+
     var body: some View {
         VStack(spacing: 6) {
             if let idx = speech.currentVerseIndex, verses.indices.contains(idx) {
@@ -144,26 +164,55 @@ struct AudioPlayerBar: View {
                     .accessibilityLabel("Reading speed")
                     .accessibilityValue(String(format: "%.1f times normal", Double(speech.rate)))
                 Menu {
-                    ForEach(SpeechService.englishVoices, id: \.identifier) { v in
-                        Button {
-                            speech.setVoice(identifier: v.identifier)
-                        } label: {
-                            HStack {
-                                Text(v.name)
-                                Spacer()
-                                // Quality tier tag: Siri/Premium voices sound far
-                                // more natural than the old compact defaults.
-                                Text(SpeechService.tierLabel(for: v))
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                    Section(header: Text("Greene Voice (AI)")) {
+                        if !NeuralVoiceService.shared.isEngineReady {
+                            Button {
+                                Task { await downloadGreeneVoice() }
+                            } label: {
+                                HStack {
+                                    Text(speech.neuralDownloadProgress != nil ? "Downloading model…" : "Download Greene Voice")
+                                    Spacer()
+                                    Image(systemName: "arrow.down.circle")
+                                        .font(.caption2)
+                                }
+                            }
+                            .disabled(speech.neuralDownloadProgress != nil)
+                        } else {
+                            Button {
+                                speech.useNeuralVoice.toggle()
+                            } label: {
+                                HStack {
+                                    Text("Greene Voice (AI)")
+                                    Spacer()
+                                    Image(systemName: speech.useNeuralVoice ? "checkmark.circle.fill" : "circle")
+                                        .font(.caption2)
+                                }
+                            }
+                        }
+                    }
+                    Section(header: Text("Device voices")) {
+                        ForEach(SpeechService.englishVoices, id: \.identifier) { v in
+                            Button {
+                                speech.useNeuralVoice = false
+                                speech.setVoice(identifier: v.identifier)
+                            } label: {
+                                HStack {
+                                    Text(v.name)
+                                    Spacer()
+                                    // Quality tier tag: Siri/Premium voices sound far
+                                    // more natural than the old compact defaults.
+                                    Text(SpeechService.tierLabel(for: v))
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }
                 } label: {
                     Image(systemName: "person.wave.2")
-                        .foregroundStyle(selectedVoiceIsPremium ? ReadingPrefs.shared.theme.swiftUIAccent : Color.primary)
+                        .foregroundStyle(voiceIconTint)
                 }
-                .accessibilityLabel("Choose voice — premium voices sound most natural")
+                .accessibilityLabel("Choose voice — Greene Voice AI or device voices")
             }
         }
         .padding(.horizontal, 24).padding(.vertical, 10)

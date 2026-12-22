@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "voice": {
+    "name": "GreeneVoice EN v1",
+    "engine": "kokoro-82m-int8 (sherpa-onnx)",
+    "license": "Apache-2.0 (model weights); CMU Dictionary-derived lexicon",
+    "file": "GreeneVoice-EN-v1.zip",
+    "sha256": "5a3b0c1646cd4fa73ed01bb78ad67fb029a0cc95b8ee3b8131f0353fac5197dc",
+    "size_bytes": 94873239
+  }
+}

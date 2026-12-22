@@ -15,7 +15,11 @@ struct GreeneBibleApp: App {
                 .environmentObject(readNavigation)
                 .environmentObject(appRouter)
                 .modelContainer(for: [Bookmark.self, Highlight.self, StudyNote.self, PlanProgress.self, ReminderSchedule.self])
-                .onAppear(perform: library.bootstrap)
+                .onAppear {
+                    library.bootstrap()
+                    // Pick up any previously downloaded neural voice model.
+                    NeuralVoiceService.shared.bootstrap()
+                }
                 .onOpenURL { url in
                     if let route = ReadNavigation.route(for: url) {
                         readNavigation.pendingRoute = route
