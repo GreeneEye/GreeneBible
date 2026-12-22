@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 
 /// Full-screen chapter reader: scripture text + typography toolbar + audio player bar.
 struct ChapterReaderView: View {
@@ -86,6 +87,12 @@ struct AudioPlayerBar: View {
     @Binding var highlightedIndex: Int?
     @EnvironmentObject private var speech: SpeechService
 
+    /// True when a Premium/Siri-class voice is active (badge + default tint).
+    private var selectedVoiceIsPremium: Bool {
+        guard let v = AVSpeechSynthesisVoice(identifier: speech.voiceIdentifier ?? "") else { return false }
+        return v.quality == .premium || v.identifier.lowercased().contains("siri")
+    }
+
     var body: some View {
         VStack(spacing: 6) {
             if let idx = speech.currentVerseIndex, verses.indices.contains(idx) {
@@ -138,12 +145,25 @@ struct AudioPlayerBar: View {
                     .accessibilityValue(String(format: "%.1f times normal", Double(speech.rate)))
                 Menu {
                     ForEach(SpeechService.englishVoices, id: \.identifier) { v in
-                        Button(v.name) { speech.setVoice(identifier: v.identifier) }
+                        Button {
+                            speech.setVoice(identifier: v.identifier)
+                        } label: {
+                            HStack {
+                                Text(v.name)
+                                Spacer()
+                                // Quality tier tag: Siri/Premium voices sound far
+                                // more natural than the old compact defaults.
+                                Text(SpeechService.tierLabel(for: v))
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
                     }
                 } label: {
                     Image(systemName: "person.wave.2")
+                        .foregroundStyle(selectedVoiceIsPremium ? ReadingPrefs.shared.theme.swiftUIAccent : Color.primary)
                 }
-                .accessibilityLabel("Choose voice")
+                .accessibilityLabel("Choose voice — premium voices sound most natural")
             }
         }
         .padding(.horizontal, 24).padding(.vertical, 10)

@@ -1,32 +1,54 @@
 import SwiftUI
 
-/// Reader theme options. Sepia is a fixed warm-paper look for long reading sessions.
+/// Reader theme options. Parchment Olive is the signature Greene Bible look:
+/// warm aged-paper background with olive-green accents for an ancient Hebraic feel.
 enum ThemeKind: Int, CaseIterable, Identifiable {
-    case system = 0, light = 1, dark = 2, sepia = 3
+    case parchmentOlive = 0   // default — warm parchment + olive details
+    case system = 1
+    case light = 2
+    case dark = 3
+
     var id: Int { rawValue }
 
     var label: String {
         switch self {
-        case .system: return "Auto"
-        case .light:  return "Light"
-        case .dark:   return "Dark"
-        case .sepia:  return "Sepia"
+        case .parchmentOlive: return "Parchment"
+        case .system:         return "Auto"
+        case .light:          return "Light"
+        case .dark:           return "Dark"
         }
     }
 
     /// Resolved colors for the attributed-string builder.
     func colors() -> (background: UIColor, text: UIColor, accent: UIColor) {
         switch self {
+        case .parchmentOlive:
+            // Aged parchment ground; deep olive-brown ink; olive branch accents.
+            return (UIColor(red: 0.957, green: 0.929, blue: 0.863, alpha: 1),   // #F4EDDC
+                    UIColor(red: 0.286, green: 0.255, blue: 0.188, alpha: 1),   // #484130 warm dark olive-brown
+                    UIColor(red: 0.412, green: 0.475, blue: 0.278, alpha: 1))   // #697947 olive green
         case .system:
             return (UIColor.systemBackground, UIColor.label, UIColor.secondaryLabel)
         case .light:
             return (UIColor.white, UIColor.black.withAlphaComponent(0.87), UIColor.systemGray)
         case .dark:
             return (UIColor(white: 0.10, alpha: 1), UIColor.white.withAlphaComponent(0.92), UIColor.systemGray2)
-        case .sepia:
-            return (UIColor(red: 0.957, green: 0.925, blue: 0.847, alpha: 1),   // #F4ECD8
-                    UIColor(red: 0.357, green: 0.275, blue: 0.212, alpha: 1),   // #5B4636
-                    UIColor(red: 0.545, green: 0.435, blue: 0.325, alpha: 1))   // #8B6F53
+        }
+    }
+
+    /// Highlight tint shown behind the verse currently being spoken aloud.
+    var highlightColor: UIColor {
+        switch self {
+        case .parchmentOlive: return UIColor(red: 0.616, green: 0.702, blue: 0.435, alpha: 0.30) // soft olive wash
+        default:              return UIColor.systemYellow.withAlphaComponent(0.28)
+        }
+    }
+
+    /// SwiftUI accent used across the app chrome (tints, section icons, links).
+    var swiftUIAccent: Color {
+        switch self {
+        case .parchmentOlive: return Color(red: 0.412, green: 0.475, blue: 0.278)
+        default:              return Color.indigo
         }
     }
 }
@@ -58,6 +80,10 @@ final class ReadingPrefs: ObservableObject {
         didSet { UserDefaults.standard.set(showVerseNumbers, forKey: "gb.showVerseNumbers") }
     }
 
+    /// App-wide accent color derived from the active theme, for SwiftUI chrome
+    /// (tab tint, buttons, links). ReadingPrefs.shared.theme drives it.
+    var appAccent: Color { theme.swiftUIAccent }
+
     private init() {
         let d = UserDefaults.standard
         fontFamily = d.string(forKey: "gb.fontFamily") ?? ""
@@ -65,8 +91,22 @@ final class ReadingPrefs: ObservableObject {
         lineSpacingMultiplier = d.object(forKey: "gb.lineSpacing") as? Double ?? 1.25
         kerning = d.object(forKey: "gb.kerning") as? Double ?? 0
         verseGap = d.object(forKey: "gb.verseGap") as? Double ?? 10
-        theme = ThemeKind(rawValue: d.integer(forKey: "gb.theme")) ?? .system
         showVerseNumbers = d.object(forKey: "gb.showVerseNumbers") as? Bool ?? true
+        // One-time migration from the old ThemeKind raw values (system=0, light=1,
+        // dark=2, sepia=3) to the new ordering (parchment=0, system=1, light=2, dark=3).
+        // Only migrate when a legacy value actually exists — fresh installs always
+        // get the new parchment-olive default.
+        if d.object(forKey: "gb.themeMigratedV2") == nil {
+            if d.object(forKey: "gb.theme") == nil {
+                theme = .parchmentOlive   // never chosen → new default look
+            } else {
+                let legacyMap: [Int: ThemeKind] = [0: .system, 1: .light, 2: .dark, 3: .parchmentOlive]
+                theme = legacyMap[d.integer(forKey: "gb.theme")] ?? .parchmentOlive
+            }
+            d.set(true, forKey: "gb.themeMigratedV2")
+        } else {
+            theme = ThemeKind(rawValue: d.integer(forKey: "gb.theme")) ?? .parchmentOlive
+        }
     }
 
     /// Resolve a concrete UIFont from the chosen family + size, falling back to system.

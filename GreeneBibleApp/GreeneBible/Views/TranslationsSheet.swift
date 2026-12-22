@@ -22,7 +22,7 @@ struct TranslationsSheet: View {
                             selectedCode = item.code
                             dismiss()
                         } label: {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.indigo)
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                         }
                         .disabled(item.code == selectedCode)
                     } else {

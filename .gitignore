@@ -19,3 +19,4 @@ data/build/*-journal
 *.log
 .DS_Store
 GreeneBibleApp/build/
+*.xcuserstate

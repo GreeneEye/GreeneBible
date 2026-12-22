@@ -26,6 +26,11 @@ SOURCES = [
     ("YLT.zip",          "https://www.crosswire.org/ftpmirror/pub/sword/raw/packages/YLT.zip", None),
     ("BBE.zip",          "https://www.crosswire.org/ftpmirror/pub/sword/raw/packages/BBE.zip", None),
     ("DARBY.zip",        "https://www.crosswire.org/ftpmirror/pub/sword/raw/packages/Darby.zip", None),
+    # Language Bibles (all public domain, verified on ebible.org free-redistribution list).
+    ("spaRV1909_usfm.zip", "https://ebible.org/Scriptures/spaRV1909_usfm.zip", "spav1909usfm"),   # ES Reina Valera 1909
+    ("deu1912_usfm.zip",   "https://ebible.org/Scriptures/deu1912_usfm.zip",   "deluthusfm"),     # DE Luther Bible 1912
+    ("fraLSG_usfm.zip",    "https://ebible.org/Scriptures/fraLSG_usfm.zip",    "fralsgusfm"),     # FR Louis Segond 1910
+    ("ita1885_usfm.zip",   "https://ebible.org/Scriptures/ita1885_usfm.zip",   "itadiodatiusfm"), # IT Diodati 1885
 ]
 
 UA = {"User-Agent": "GreeneBible/1.0 (bible data pipeline)"}

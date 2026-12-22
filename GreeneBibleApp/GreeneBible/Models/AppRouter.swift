@@ -2,8 +2,7 @@ import Foundation
 
 /// App-wide tab/navigation coordination. Lets any tab (search results, saved
 /// items, future notifications) jump the user into the Reader on another tab.
-/// Currently exposes just the selected tab; ContentView watches
-/// readNavigation.pendingRoute and switches to Read when a route is queued.
+/// Tab indices match ContentView: 0 Inspire, 1 Read, 2 Plans, 3 Study, 4 Settings.
 final class AppRouter: ObservableObject {
-    @Published var selectedTab = 0
+    @Published var selectedTab = 0   // launches on Inspire (home)
 }

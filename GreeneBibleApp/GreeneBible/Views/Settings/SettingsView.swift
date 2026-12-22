@@ -6,6 +6,7 @@ import SwiftData
 struct SettingsView: View {
     @EnvironmentObject private var library: TranslationLibrary
     @ObservedObject private var prefs = ReadingPrefs.shared
+    @ObservedObject private var strings = AppStrings.shared
     @State private var showTypography = false
     @State private var showTranslations = false
     @State private var managedSelection = "KJV"
@@ -13,15 +14,24 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Reading") {
+                Section(strings.t("Reading")) {
                     Button {
                         showTypography = true
                     } label: {
-                        Label("Font, size & spacing", systemImage: "textformat.size")
+                        Label(strings.t("Font, size & spacing"), systemImage: "textformat.size")
                     }
                 }
 
-                Section("Translations") {
+                Section(strings.t("Language")) {
+                    Picker(strings.t("Language"), selection: $strings.language) {
+                        ForEach(UILanguage.allCases) { lang in
+                            Text(lang.nativeName).tag(lang)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                }
+
+                Section(strings.t("Translations")) {
                     Button {
                         showTranslations = true
                     } label: {

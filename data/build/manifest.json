@@ -8,7 +8,7 @@
       "verses": 31219,
       "books": 66,
       "size_bytes": 22888448,
-      "sha256": "cde43c6fe2f2d59b51f21852a746332f44e6492b6bcdb410538ec714b966abf0"
+      "sha256": "a427daca9a65c80c2aa6de757331fb0c3897309310dc7f3d8b46ca9361e4e0f4"
     },
     {
       "code": "WEB",
@@ -17,8 +17,8 @@
       "file": "GreeneBible-WEB.sqlite",
       "verses": 31220,
       "books": 66,
-      "size_bytes": 34164736,
-      "sha256": "2a95f4f3abdcacb114a5c328cd0cb7c7be5a6851eb9174d7a6a6c7a2b9af84ec"
+      "size_bytes": 34148352,
+      "sha256": "e712c9d6c7ca90f4a2724aa3e2f01a81621d89fcb71762c0e5332160d3fa2a57"
     },
     {
       "code": "ASV",
@@ -28,7 +28,7 @@
       "verses": 31203,
       "books": 66,
       "size_bytes": 35254272,
-      "sha256": "0a93fb9956c1a428ab337837242f6e2398417daf83e39f49d7102cdc5f61c668"
+      "sha256": "a554e128d3649b14c2443c9a290af86fda4f389dde6d7822bd88a276210c37d6"
     },
     {
       "code": "YLT",
@@ -38,7 +38,7 @@
       "verses": 31102,
       "books": 66,
       "size_bytes": 9121792,
-      "sha256": "6f66f777d8c35499fbb2b0be8b992a29be18b2ba30d92960665f3c24107ac766"
+      "sha256": "0aa483e653d23ecbe471b3f42e39c907d0938724f69e691a079033d50a76a3bf"
     },
     {
       "code": "BBE",
@@ -48,7 +48,7 @@
       "verses": 31086,
       "books": 66,
       "size_bytes": 9203712,
-      "sha256": "759ed6c5ff2f3275e7205b2d7786a04d52fe71443d949beab337940fd26e82a6"
+      "sha256": "d4dc44d2e2dea06c364f8874210c17ca671eed27ed414c9bb04be38e4154be70"
     },
     {
       "code": "DARBY",
@@ -58,7 +58,47 @@
       "verses": 31099,
       "books": 66,
       "size_bytes": 9560064,
-      "sha256": "f74420a291d6f212338afa8fe3c5185a8f696d233451346d42fd06051279150e"
+      "sha256": "9173907d4615c424cd54541b5b36a19d9777a510b8eba85e6d931aa85f24b8e3"
+    },
+    {
+      "code": "RV1909",
+      "name": "Reina Valera 1909",
+      "description": "Spanish \u2014 Santa Biblia Reina Valera 1909, public domain.",
+      "file": "GreeneBible-RV1909.sqlite",
+      "verses": 31084,
+      "books": 66,
+      "size_bytes": 26607616,
+      "sha256": "71930c91a3dcfb0042b11e2dfab44ea12378d15a4974300cb5ced254bfd8537d"
+    },
+    {
+      "code": "LUT",
+      "name": "Lutherbibel 1912",
+      "description": "German \u2014 Luther Bible 1912, public domain.",
+      "file": "GreeneBible-LUT.sqlite",
+      "verses": 31102,
+      "books": 66,
+      "size_bytes": 23724032,
+      "sha256": "fe6f39a13f4132ba9566e47588f1469e628f4a5b91937306b58c86334910d6e8"
+    },
+    {
+      "code": "LSG",
+      "name": "Louis Segond 1910",
+      "description": "French \u2014 Louis Segond 1910, public domain.",
+      "file": "GreeneBible-LSG.sqlite",
+      "verses": 31913,
+      "books": 66,
+      "size_bytes": 36483072,
+      "sha256": "55b484b0e6889cd5db596830fe466698df5dc85bd213720390162b1eef32ae27"
+    },
+    {
+      "code": "DIOD",
+      "name": "Bibbia Diodati",
+      "description": "Italian \u2014 Bibbia Diodati 1885, public domain.",
+      "file": "GreeneBible-DIOD.sqlite",
+      "verses": 32038,
+      "books": 66,
+      "size_bytes": 10842112,
+      "sha256": "cb6db7e89f8f71145fbda9cc752a42b2045fa8ba232d15e944b1933639bc323f"
     }
   ]
 }

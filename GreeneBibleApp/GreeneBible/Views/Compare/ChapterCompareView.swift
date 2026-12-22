@@ -130,7 +130,7 @@ struct CompareVerseRow: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Circle()
-                    .fill(Color.indigo.opacity(0.35))
+                    .fill(ReadingPrefs.shared.theme.swiftUIAccent.opacity(0.35))
                     .frame(width: 6, height: 6)
             }
             .frame(width: 40)

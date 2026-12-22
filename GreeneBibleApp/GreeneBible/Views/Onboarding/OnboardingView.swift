@@ -21,7 +21,7 @@ struct OnboardingView: View {
                         Spacer()
                         Image(systemName: p.icon)
                             .font(.system(size: 64))
-                            .foregroundStyle(.indigo)
+                            .foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                         Text(p.title).font(.title.weight(.bold))
                         Text(p.body)
                             .font(.body)
@@ -48,7 +48,7 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
             }
-            .background(Color.indigo)
+            .background(ReadingPrefs.shared.theme.swiftUIAccent)
             .foregroundStyle(.white)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .padding(.horizontal, 24)

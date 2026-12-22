@@ -7,6 +7,8 @@ struct TranslationItem: Identifiable {
     let code: String          // "KJV", "WEB", …
     let name: String
     let description: String
+    /// Bible language, e.g. "English", "Spanish". Drives grouping in pickers.
+    let language: String
     let assetFileName: String // GreeneBible-KJV.sqlite
     var isDownloaded: Bool
     var localURL: URL?        // nil until downloaded/bundled
@@ -46,15 +48,31 @@ final class TranslationLibrary: ObservableObject {
 
     /// Full catalog with download state; call after bootstrap().
     static var catalog: [TranslationItem] {
-        [
-            ("KJV",  "King James Version",       "1769 edition, public domain. Includes footnotes & Strong's.", true),
-            ("WEB",  "World English Bible",      "Modern American English, public domain.", false),
-            ("ASV",  "American Standard Version","1901 classic standard, public domain.", false),
-            ("YLT",  "Young's Literal Translation","Very literal 1862 translation.", false),
-            ("BBE",  "Bible in Basic English",   "Plain-language paraphrase.", false),
-            ("DARBY","Darby Bible",              "Literal 1865/1890 translation, public domain.", false),
-        ].map { code, name, desc, bundled in
+        let specs: [(String, String, String, Bool)] = [
+            // English
+            ("KJV",   "King James Version",         "1769 edition, public domain. Includes footnotes & Strong's.", true),
+            ("WEB",   "World English Bible",       "Modern American English, public domain.", false),
+            ("ASV",   "American Standard Version", "1901 classic standard, public domain.", false),
+            ("YLT",   "Young's Literal Translation","Very literal 1862 translation.", false),
+            ("BBE",   "Bible in Basic English",    "Plain-language paraphrase.", false),
+            ("DARBY", "Darby Bible",               "Literal 1865/1890 translation, public domain.", false),
+            // Spanish
+            ("RV1909","Reina Valera 1909",         "Santa Biblia Reina Valera 1909, dominio público.", false),
+            // German
+            ("LUT",   "Lutherbibel 1912",          "Deutsche Lutherbibel 1912, gemeinfrei.", false),
+            // French
+            ("LSG",   "Louis Segond 1910",         "Bible Louis Segond 1910, domaine public.", false),
+            // Italian
+            ("DIOD",  "Bibbia Diodati 1885",       "Bibbia di Giovanni Diodati 1885, pubblico dominio.", false),
+        ]
+        let languages: [String: String] = [
+            "KJV": "English", "WEB": "English", "ASV": "English", "YLT": "English",
+            "BBE": "English", "DARBY": "English", "RV1909": "Spanish",
+            "LUT": "German", "LSG": "French", "DIOD": "Italian",
+        ]
+        return specs.map { code, name, desc, bundled in
             TranslationItem(code: code, name: name, description: desc,
+                            language: languages[code] ?? "English",
                             assetFileName: "GreeneBible-\(code).sqlite",
                             isDownloaded: bundled, localURL: nil)
         }

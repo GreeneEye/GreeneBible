@@ -32,6 +32,10 @@ FOOTNOTE_TEXT_RE = re.compile(r'\\ft\s+(.*?)(?:\\f\*|$)', re.S)
 CHAPTER_RE = re.compile(r'^\\c\s+(\d+)\s*$')
 VERSE_RE = re.compile(r'^\\v\s+(\d+)\s*(.*)$')
 BOOK_ID_RE = re.compile(r'^\\id\s+(\S+)\s*(.*)$')
+# Cross-reference blocks: \x <letter?> ...content with nested markers... \x*
+# (LSG style "\x p \xo 1.16 \xt Col 2:10.\x*", DIOD style "\x * \xo 1:16 \xk ...").
+# Remove the whole block INCLUDING its reference content — it is not scripture text.
+XREF_BLOCK_RE = re.compile(r'\\x[^\\\n]*(?:\\[a-zA-Z][^\\\n]*)*?\\x\*')
 
 # Generic marker lines to drop entirely (chapter titles, headings, TOC)
 DROP_LINE_MARKERS = ("\\toc", "\\mt", "\\h ", "\\h\\s", "\\ho", "\\ior", "\\ip", "\\p")
@@ -39,6 +43,10 @@ DROP_LINE_MARKERS = ("\\toc", "\\mt", "\\h ", "\\h\\s", "\\ho", "\\ior", "\\ip",
 
 def clean_inline(text: str, words_out: Optional[List[Tuple[str, str]]] = None) -> str:
     """Remove USFM inline markup from text. If words_out given, capture (word, strong)."""
+    # Cross-reference blocks must go first: their content ("Col 2:10.", "pienezza")
+    # would otherwise survive as plain scripture text after marker-token stripping.
+    text = XREF_BLOCK_RE.sub('', text)
+
     def _strong_sub(m):
         if words_out is not None:
             word = m.group(1).strip()
@@ -143,6 +151,11 @@ def parse_usfm_file(path):
             # e.g. \p alone — paragraph start inside a verse: ignore marker, keep going
             if stripped_line in ('\\p', '\\s', '\\s1', '\\s2', '\\b', '\\q'):
                 continue
+
+        # \r rubrics are editorial notes ("V. 19-28: cf. Lu 3:15-18…"), never
+        # scripture — drop them even when a verse is open (LSG style).
+        if stripped_line.startswith('\\r ') or stripped_line.startswith('\\r\t'):
+            continue
 
         buffer_lines.append(stripped_line)
 

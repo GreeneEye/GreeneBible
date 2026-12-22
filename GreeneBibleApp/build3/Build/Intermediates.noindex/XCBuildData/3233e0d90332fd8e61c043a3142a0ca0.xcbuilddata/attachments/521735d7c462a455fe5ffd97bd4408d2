@@ -1,0 +1,309 @@
+{
+  "" : {
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBible-primary.dia",
+    "emit-module-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBible-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBible-primary-emit-module.dia",
+    "pch" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBible-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBible-primary.swiftdeps"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/GreeneBibleApp.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/GreeneBibleApp~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Models/AppRouter.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/AppRouter~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Models/BibleModels.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/BibleModels~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Models/PlanModels.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanModels~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Models/ReadNavigation.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadNavigation~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Models/ReadingPrefs.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadingPrefs~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Models/UserLibrary.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/UserLibrary~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Scripture/ScriptureDatabase.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ScriptureDatabase~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Services/NotificationService.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/NotificationService~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Services/PlanCatalogService.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlanCatalogService~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Services/SearchService.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SearchService~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Services/SpeechService.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SpeechService~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Services/StrongLexiconService.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongLexiconService~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Services/TranslationLibrary.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationLibrary~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Services/VerseOfDayService.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/VerseOfDayService~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Compare/ChapterCompareView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterCompareView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/CompareTabView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/CompareTabView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Inspire/InspireTabView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/InspireTabView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Inspire/ReminderTimesView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReminderTimesView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Onboarding/OnboardingView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/OnboardingView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Plans/PlansTabView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/PlansTabView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Read/ChapterReaderView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ChapterReaderView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Read/ReaderTextView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReaderTextView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Read/TypographySheet.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TypographySheet~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/ReadTabView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/ReadTabView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Settings/SettingsView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/SettingsView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Study/StrongsBrowserView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StrongsBrowserView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Study/StudySections.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudySections~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/Study/StudyTabView.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/StudyTabView~partial.swiftmodule"
+  },
+  "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/GreeneBible/Views/TranslationsSheet.swift" : {
+    "const-values" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet.swiftconstvalues",
+    "dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet.d",
+    "diagnostics" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet.dia",
+    "index-unit-output-path" : "/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet.o",
+    "llvm-bc" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet.bc",
+    "object" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet.o",
+    "swift-dependencies" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet.swiftdeps",
+    "swiftmodule" : "/Volumes/Christopher's Work/ClineCode/GreeneBible/GreeneBibleApp/build3/Build/Intermediates.noindex/GreeneBible.build/Debug-iphoneos/GreeneBible.build/Objects-normal/arm64/TranslationsSheet~partial.swiftmodule"
+  }
+}

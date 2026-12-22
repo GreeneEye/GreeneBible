@@ -6,21 +6,51 @@ struct InspireTabView: View {
     @EnvironmentObject private var library: TranslationLibrary
     @EnvironmentObject private var readNavigation: ReadNavigation
     @ObservedObject private var notifications = NotificationService.shared
+    @ObservedObject private var strings = AppStrings.shared
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \ReminderSchedule.timesCSV) private var schedules: [ReminderSchedule]
 
     @State private var todayVerse: DailyVerse?
+    @State private var todayHope: (text: String, refText: String)?
 
     var body: some View {
         NavigationStack {
             List {
+                hopeSection
                 verseSection
                 remindersSection
             }
-            .navigationTitle("Inspire")
+            .navigationTitle(strings.t("Inspire"))
             .task {
+                loadHopeQuote()
                 loadTodayVerse()
                 notifications.requestAuthorizationIfNeeded { _ in reschedule() }
+            }
+        }
+    }
+
+    // MARK: - Today's hope (curated quote, top card)
+
+    private var hopeSection: some View {
+        Section(header: Text("A word of hope")) {
+            if let q = todayHope {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("“\(q.text)”")
+                        .font(.system(.body, design: .serif).italic())
+                        .foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
+                    HStack {
+                        Text(q.refText).font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        ShareLink(item: "“\(q.text)”\n— \(q.refText)") {
+                            Image(systemName: "square.and.arrow.up").font(.caption)
+                        }
+                    }
+                }
+                .padding(.vertical, 4)
+            } else {
+                Text("Open Read → Translations and make sure a Bible is available.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
     }
@@ -31,7 +61,7 @@ struct InspireTabView: View {
         Section("Verse of the Day") {
             if let v = todayVerse {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(v.refText).font(.headline).foregroundStyle(.indigo)
+                    Text(v.refText).font(.headline).foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                     Text("“\(v.text)”").font(.body)
                     HStack(spacing: 18) {
                         Button {
@@ -46,7 +76,7 @@ struct InspireTabView: View {
                         }
                     }
                     .font(.caption)
-                    .foregroundStyle(.indigo)
+                    .foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                 }
                 .padding(.vertical, 4)
             } else {
@@ -78,6 +108,12 @@ struct InspireTabView: View {
         todayVerse = VerseOfDayService.shared.verseOfTheDay(from: db)
     }
 
+    private func loadHopeQuote() {
+        let db = library.database(for: "KJV")
+            ?? library.items.first(where: { $0.isDownloaded }).flatMap { library.database(for: $0.code) }
+        todayHope = HopeQuoteService.shared.todaysQuote(from: db)
+    }
+
     /// Persist current schedule state + rebuild notifications (called after edits,
     /// on authorization, and when the app returns to the foreground elsewhere).
     private func reschedule() {
@@ -95,7 +131,7 @@ struct ReminderRow: View {
 
     var body: some View {
         HStack {
-            Image(systemName: "alarm.fill").foregroundStyle(.indigo)
+            Image(systemName: "alarm.fill").foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
             Text(schedule.times.joined(separator: ", "))
                 .font(.body.monospacedDigit())
             Spacer()

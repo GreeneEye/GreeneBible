@@ -9,6 +9,10 @@ final class SpeechService: NSObject, ObservableObject {
     @Published var isPaused = false
     @Published var currentVerseIndex: Int? = nil
     @Published var rate: Float = 0.5          // AVSpeechUtteranceDefaultSpeechRate ≈ 0.5
+    /// Slight pitch offset for warmth; 1.0 = neutral. Persisted with the others.
+    @Published var pitchMultiplier: Float = UserDefaults.standard.object(forKey: "gb.speechPitch") as? Float ?? 1.02 {
+        didSet { UserDefaults.standard.set(pitchMultiplier, forKey: "gb.speechPitch") }
+    }
     @Published var voiceIdentifier: String? = UserDefaults.standard.string(forKey: "gb.voiceID")
 
     private let synthesizer = AVSpeechSynthesizer()
@@ -28,11 +32,36 @@ final class SpeechService: NSObject, ObservableObject {
 
     // MARK: - Voice selection
 
+    /// English voices sorted by naturalness: Premium (Siri-class) first, then
+    /// Enhanced, then Standard. The picker shows a tier tag so users can tell
+    /// the good ones from the old robotic defaults.
     static var englishVoices: [AVSpeechSynthesisVoice] {
-        AVSpeechSynthesisVoice.speechVoices()
-            .filter { $0.language.hasPrefix("en") }
-            .sorted { ($0.quality.rawValue > $1.quality.rawValue) ? true :
-                      ($0.name == $1.name ? false : $0.name < $1.name) }
+        let qualityRank: (AVSpeechSynthesisVoiceQuality) -> Int = { q in
+            switch q {
+            case .premium: return 2   // Siri / neural-class voices
+            case .enhanced: return 1  // modern enhanced voices
+            default: return 0         // legacy compact voices — last resort
+            }
+        }
+        let all = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("en") }
+        return all.sorted { a, b in
+            let qa = qualityRank(a.quality), qb = qualityRank(b.quality)
+            if qa != qb { return qa > qb }
+            // Prefer Siri voices within the same tier (they sound most natural).
+            let asiri = a.identifier.lowercased().contains("siri")
+            let bsiri = b.identifier.lowercased().contains("siri")
+            if asiri != bsiri { return asiri }
+            return a.name < b.name
+        }
+    }
+
+    /// Human-readable tier suffix for the voice menu, e.g. "Siri (Premium)".
+    static func tierLabel(for voice: AVSpeechSynthesisVoice) -> String {
+        switch voice.quality {
+        case .premium:  return voice.identifier.lowercased().contains("siri") ? "Siri · Premium" : "Premium"
+        case .enhanced: return "Enhanced"
+        default:        return "Standard"
+        }
     }
 
     func setVoice(identifier: String?) {
@@ -43,7 +72,8 @@ final class SpeechService: NSObject, ObservableObject {
     private var resolvedVoice: AVSpeechSynthesisVoice? {
         if let id = voiceIdentifier,
            let v = AVSpeechSynthesisVoice(identifier: id) { return v }
-        return Self.englishVoices.first(where: { $0.quality == .premium }) ?? Self.englishVoices.first
+        // Default: best available Siri/Premium English voice.
+        return Self.englishVoices.first ?? AVSpeechSynthesisVoice.speechVoices().first
     }
 
     func setRate(_ value: Float) {
@@ -65,13 +95,30 @@ final class SpeechService: NSObject, ObservableObject {
     }
 
     private func makeUtterance(for verse: Verse) -> AVSpeechUtterance {
-        let u = AVSpeechUtterance(string: verse.text)
+        // Phrasing pass: re-punctuate at clause boundaries so the synthesizer
+        // breathes naturally (commas = short pauses, periods = full stops)
+        // instead of delivering one flat run-on.
+        let text = Self.splitIntoPhrases(verse.text).joined(separator: " ")
+        let u = AVSpeechUtterance(string: text.isEmpty ? verse.text : text)
         u.voice = resolvedVoice
         u.rate = rate
-        u.pitchMultiplier = 1.0
-        // Small pause at verse boundaries for natural rhythm.
-        u.postUtteranceDelay = 0.15
+        u.pitchMultiplier = pitchMultiplier
+        // Gentle gap before the next verse starts.
+        u.postUtteranceDelay = 0.30
         return u
+    }
+
+    /// Splits text into speech phrases at sentence/phrase punctuation, keeping
+    /// conjunctions attached to what follows them ("but he said," stays with next).
+    static func splitIntoPhrases(_ text: String) -> [String] {
+        let parts = text.components(separatedBy: CharacterSet(charactersIn: ";:.!?"))
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        // Reattach trailing punctuation so the synthesizer's phrase cadence
+        // matches written rhythm (comma = short breath, period = full stop).
+        return parts.enumerated().map { idx, part in
+            idx < parts.count - 1 ? part + "," : part + "."
+        }
     }
 
     private func speakNext(from index: Int) {

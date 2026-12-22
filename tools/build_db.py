@@ -46,6 +46,14 @@ SWORD_TRANSLATIONS = [
     ("DARBY", "DARBY.zip", "Darby Bible", "Darby Bible (1865/1890), public domain - copy freely."),
 ]
 
+# Additional-language USFM modules (code, dir, name, description).
+LANGUAGE_TRANSLATIONS = [
+    ("RV1909", "spav1909usfm",   "Reina Valera 1909", "Spanish — Santa Biblia Reina Valera 1909, public domain."),
+    ("LUT",    "deluthusfm",     "Lutherbibel 1912",  "German — Luther Bible 1912, public domain."),
+    ("LSG",    "fralsgusfm",     "Louis Segond 1910", "French — Louis Segond 1910, public domain."),
+    ("DIOD",   "itadiodatiusfm", "Bibbia Diodati",    "Italian — Bibbia Diodati 1885, public domain."),
+]
+
 
 def create_schema(conn):
     conn.executescript("""
@@ -229,6 +237,9 @@ def main():
                       "name": name, "desc": desc})
     for code, zipname, name, desc in SWORD_TRANSLATIONS:
         specs.append({"code": code, "source": {"kind": "sword-zip", "value": zipname},
+                      "name": name, "desc": desc})
+    for code, dirname, name, desc in LANGUAGE_TRANSLATIONS:
+        specs.append({"code": code, "source": {"kind": "usfm-dir", "value": dirname},
                       "name": name, "desc": desc})
 
     results = []

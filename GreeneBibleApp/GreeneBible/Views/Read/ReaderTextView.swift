@@ -83,9 +83,9 @@ struct ReaderTextView: UIViewRepresentable {
         if let idx = highlightedVerseIndex, verses.indices.contains(idx),
            let range = result.verseRanges[idx] {
             if tv.attributedText.length > 0 {
-                // Re-render with highlight background on the active verse only.
+                // Re-render with theme highlight on the active verse only.
                 var hl = tv.attributedText.mutableCopy() as? NSMutableAttributedString
-                hl?.addAttribute(.backgroundColor, value: UIColor.systemYellow.withAlphaComponent(0.28), range: range)
+                hl?.addAttribute(.backgroundColor, value: prefs.theme.highlightColor, range: range)
                 if let hm = hl { tv.attributedText = hm }
             }
             tv.scrollRangeToVisible(range)

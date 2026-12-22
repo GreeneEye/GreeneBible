@@ -36,7 +36,7 @@ struct TypographySheet: View {
                                     Text(fam)
                                         .font(.custom(fam, size: 17))
                                         .padding(.horizontal, 12).padding(.vertical, 6)
-                                        .background(prefs.fontFamily == fam ? Color.indigo.opacity(0.25) : Color.gray.opacity(0.12),
+                                        .background(prefs.fontFamily == fam ? ReadingPrefs.shared.theme.swiftUIAccent.opacity(0.25) : Color.gray.opacity(0.12),
                                                     in: Capsule())
                                 }
                             }
@@ -58,7 +58,7 @@ struct TypographySheet: View {
                                     .font(.custom(fam, size: 18))
                                 Spacer()
                                 if prefs.fontFamily == fam {
-                                    Image(systemName: "checkmark").foregroundStyle(.indigo)
+                                    Image(systemName: "checkmark").foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                                 }
                             }
                         }
@@ -96,7 +96,7 @@ struct TypographySheet: View {
                         prefs.lineSpacingMultiplier = 1.25
                         prefs.kerning = 0
                         prefs.verseGap = 10
-                        prefs.theme = .system
+                        prefs.theme = .parchmentOlive
                         prefs.showVerseNumbers = true
                     }
                     .foregroundStyle(.red)

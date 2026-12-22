@@ -105,6 +105,26 @@ final class ScriptureDatabase {
         return sqlite3_step(stmt) == SQLITE_ROW ? Int(sqlite3_column_int(stmt, 0)) : 0
     }
 
+    /// Single verse by exact reference (used by hope quotes & deep links).
+    func verse(bookOrdinal: Int, chapter: Int, verseNumber: Int) -> Verse? {
+        let sql = "SELECT book_ord, chapter, verse, text FROM verses WHERE book_ord=? AND chapter=? AND verse=? AND translation=?"
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return nil }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_int(stmt, 1, Int32(bookOrdinal))
+        sqlite3_bind_int(stmt, 2, Int32(chapter))
+        sqlite3_bind_int(stmt, 3, Int32(verseNumber))
+        sqlite3_bind_text(stmt, 4, translationCode, -1, SQLITE_TRANSIENT)
+        guard sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+        let text = columnText(stmt, 3) ?? ""
+        guard !text.isEmpty else { return nil }
+        return Verse(translation: translationCode,
+                     bookOrdinal: Int(sqlite3_column_int(stmt, 0)),
+                     chapter: Int(sqlite3_column_int(stmt, 1)),
+                     verse: Int(sqlite3_column_int(stmt, 2)),
+                     text: text)
+    }
+
     /// FTS5 full-text search over this translation's verses, ordered by relevance.
     /// `match` must already be a sanitized FTS query string (see SearchService.sanitize).
     func searchFTS(match: String, translationCode: String, limit: Int = 25) -> [SearchHit] {

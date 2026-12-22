@@ -89,9 +89,9 @@ struct SearchResultRow: View {
                     Spacer()
                     Text(hit.code)
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(.indigo)
+                        .foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                         .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background(Color.indigo.opacity(0.12), in: Capsule())
+                        .background(ReadingPrefs.shared.theme.swiftUIAccent.opacity(0.12), in: Capsule())
                 }
                 Text(hit.text)
                     .font(.body)

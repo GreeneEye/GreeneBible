@@ -21,7 +21,7 @@ struct StrongsBrowserView: View {
                 Button { selectedEntry = entry } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(entry.displayTitle).font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.indigo)
+                            .foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                         if !entry.definition.isEmpty {
                             Text(entry.definition).font(.caption).foregroundStyle(.secondary)
                                 .lineLimit(2)
@@ -44,7 +44,7 @@ struct StrongsEntryDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(entry.key).font(.title2.weight(.bold)).foregroundStyle(.indigo)
+                Text(entry.key).font(.title2.weight(.bold)).foregroundStyle(ReadingPrefs.shared.theme.swiftUIAccent)
                 if !entry.lemma.isEmpty {
                     Label("Original word", systemImage: "textformat")
                         .font(.caption).foregroundStyle(.secondary)

@@ -51,7 +51,7 @@ struct PlanRow: View {
             if let p = progress {
                 HStack {
                     ProgressView(value: fraction)
-                        .tint(.indigo)
+                        .tint(ReadingPrefs.shared.theme.swiftUIAccent)
                     Text("\(p.completedDays)/\(plan.totalDays) days")
                         .font(.caption2).foregroundStyle(.secondary)
                         .monospacedDigit()
