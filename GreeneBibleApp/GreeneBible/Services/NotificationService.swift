@@ -15,6 +15,12 @@ final class NotificationService: NSObject, ObservableObject {
     // MARK: - Authorization
 
     func requestAuthorizationIfNeeded(completion: @escaping (Bool) -> Void) {
+        // Test hook: automated checks pass --gb-no-notifications to keep the
+        // system permission dialog from blocking screenshots (sim-only).
+        if ProcessInfo.processInfo.arguments.contains("--gb-no-notifications") {
+            completion(false)
+            return
+        }
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             DispatchQueue.main.async {
                 self.authorizationState = settings.authorizationStatus

@@ -125,6 +125,34 @@ final class ScriptureDatabase {
                      text: text)
     }
 
+    /// First verse of every chapter in a book — powers the outline's per-chapter
+    /// "general message" preview. Returns [(chapterNumber, openingVerseText)] sorted by chapter.
+    func chapterOpenings(bookOrdinal: Int) -> [(chapter: Int, opening: String)] {
+        let sql = """
+            SELECT v.chapter, MIN(v.verse), v.text
+            FROM verses v
+            JOIN (SELECT chapter, MIN(verse) AS mv FROM verses
+                  WHERE book_ord=? AND translation=? GROUP BY chapter) m
+              ON v.chapter = m.chapter AND v.verse = m.mv
+            WHERE v.book_ord=? AND v.translation=?
+            ORDER BY v.chapter
+            """
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_int(stmt, 1, Int32(bookOrdinal))
+        sqlite3_bind_text(stmt, 2, translationCode, -1, SQLITE_TRANSIENT)
+        sqlite3_bind_int(stmt, 3, Int32(bookOrdinal))
+        sqlite3_bind_text(stmt, 4, translationCode, -1, SQLITE_TRANSIENT)
+        var out: [(Int, String)] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            let ch = Int(sqlite3_column_int(stmt, 0))
+            let text = columnText(stmt, 2) ?? ""
+            if !text.isEmpty { out.append((ch, text)) }
+        }
+        return out
+    }
+
     /// FTS5 full-text search over this translation's verses, ordered by relevance.
     /// `match` must already be a sanitized FTS query string (see SearchService.sanitize).
     func searchFTS(match: String, translationCode: String, limit: Int = 25) -> [SearchHit] {

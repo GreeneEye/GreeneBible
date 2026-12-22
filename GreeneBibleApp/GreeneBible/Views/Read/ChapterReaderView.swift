@@ -1,7 +1,12 @@
 import SwiftUI
-import AVFoundation
+import SwiftData
+import UIKit
 
-/// Full-screen chapter reader: scripture text + typography toolbar + audio player bar.
+/// Full-screen chapter reader.
+///
+/// Layout: a compact top bar (Outline · Play/Pause · Bookmark) followed by the
+/// scripture text. Verse actions come from a long-press; audio settings live in
+/// the main Settings screen rather than here.
 struct ChapterReaderView: View {
     let bookOrdinal: Int
     let chapter: Int
@@ -11,51 +16,60 @@ struct ChapterReaderView: View {
 
     @EnvironmentObject private var library: TranslationLibrary
     @EnvironmentObject private var speech: SpeechService
+    @Environment(\.modelContext) private var modelContext
     @ObservedObject private var prefs = ReadingPrefs.shared
 
     @State private var verses: [Verse] = []
     @State private var bookName = ""
-    @State private var showTypography = false
     @State private var isLoading = true
     /// Verse index currently highlighted by speech (bound into ReaderTextView).
     @State private var highlightedIndex: Int?
+    /// Top verse in the viewport as the user scrolls — what "current position" means.
+    @State private var topVisibleVerse: Int?
+    /// The verse selected by long-press, which drives the action menu below.
+    @State private var pressedVerseIndex: Int?
+    @State private var showOutline = false
+    @State private var bookmarkFlash = false
 
     var body: some View {
         VStack(spacing: 0) {
+            ReaderTopBar(
+                isPlaying: speech.isSpeaking && !speech.isPaused,
+                onPlayPause: togglePlayback,
+                onOutline: { showOutline = true },
+                onBookmark: bookmarkCurrentPosition,
+                justBookmarked: $bookmarkFlash
+            )
+
             if isLoading {
                 ProgressView("Loading chapter…").frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if verses.isEmpty {
                 ContentUnavailableView("Chapter not found", systemImage: "book.closed")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ReaderTextView(verses: verses, prefs: prefs, highlightedVerseIndex: $highlightedIndex) { idx in
-                    // Tap a verse -> listen from here (or jump if already playing).
-                    if speech.hasLoadedVerses || speech.isSpeaking {
-                        speech.jumpTo(idx)
-                    } else {
-                        speech.playChapter(verses, fromIndex: idx)
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                ReaderTextView(verses: verses, prefs: prefs, highlightedVerseIndex: $highlightedIndex,
+                               onVerseTap: { idx in handleTap(idx) },
+                               onVerseLongPress: { idx in pressedVerseIndex = idx },
+                               onTopVisibleVerseChanged: { idx in topVisibleVerse = idx })
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-
-            AudioPlayerBar(verses: verses, highlightedIndex: $highlightedIndex)
         }
         .greeneScrollTheme()
-        .navigationTitle("\(bookName) \(chapter)")
+        .navigationTitle(bookName.isEmpty ? "Chapter" : "\(bookName) \(chapter)")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    showTypography = true
-                } label: {
-                    Image(systemName: "textformat")
-                }
-                .accessibilityLabel("Reading settings")
+        .sheet(isPresented: $showOutline) {
+            NavigationStack {
+                ChapterOutlineView(bookOrdinal: bookOrdinal, translationCode: translationCode)
             }
         }
-        .sheet(isPresented: $showTypography) {
-            TypographySheet(prefs: prefs)
+        // Long-press verse menu: read/copy/bookmark actions on the selected verse.
+        .confirmationDialog(pressedVerseTitle, isPresented: Binding(
+            get: { pressedVerseIndex != nil }, set: { if !$0 { pressedVerseIndex = nil } }),
+            titleVisibility: .visible) {
+            Button("Read Aloud From Here") { readAloudFromPressed() }
+            Button("Read This Verse Only") { readThisVerseOnly() }
+            Button("Copy Text") { copyPressedVerse() }
+            Button("Add to Bookmarks") { bookmark(pressedVerseIndex) }
         }
         .task { await loadChapter() }
         .onDisappear { speech.stop() }
@@ -63,6 +77,72 @@ struct ChapterReaderView: View {
         .onChange(of: speech.currentVerseIndex) { newValue in
             highlightedIndex = newValue
         }
+    }
+
+    // MARK: - Derived text for the long-press menu
+
+    private var pressedVerseTitle: String {
+        guard let idx = pressedVerseIndex, verses.indices.contains(idx) else { return "Verse" }
+        let name = BibleBooks.table.first(where: { $0.0 == bookOrdinal })?.1 ?? ""
+        return "\(name) \(chapter):\(verses[idx].verse)"
+    }
+
+    private func verseReferenceText(_ idx: Int?) -> String {
+        guard let idx, verses.indices.contains(idx) else { return "" }
+        let name = BibleBooks.table.first(where: { $0.0 == bookOrdinal })?.1 ?? ""
+        return "\(name) \(chapter):\(verses[idx].verse)"
+    }
+
+    // MARK: - Actions
+
+    private func togglePlayback() {
+        if speech.isSpeaking && !speech.isPaused {
+            speech.pause()
+        } else if speech.isPaused {
+            speech.resume()
+        } else {
+            speech.playChapter(verses, fromIndex: highlightedIndex ?? topVisibleVerse ?? 0)
+        }
+    }
+
+    private func handleTap(_ idx: Int) {
+        // Tap = quick listen-from-here (fast path); long-press opens the full menu.
+        if speech.hasLoadedVerses || speech.isSpeaking {
+            speech.jumpTo(idx)
+        } else {
+            speech.playChapter(verses, fromIndex: idx)
+        }
+    }
+
+    private func readAloudFromPressed() {
+        guard let idx = pressedVerseIndex else { return }
+        speech.playChapter(verses, fromIndex: idx)
+    }
+
+    private func readThisVerseOnly() {
+        guard let idx = pressedVerseIndex, verses.indices.contains(idx) else { return }
+        speech.readVerseOnly(verses[idx].text)
+    }
+
+    private func copyPressedVerse() {
+        guard let idx = pressedVerseIndex, verses.indices.contains(idx) else { return }
+        UIPasteboard.general.string = verseReferenceText(idx) + " — " + verses[idx].text
+    }
+
+    private func bookmark(_ targetIdx: Int?) {
+        let target = targetIdx ?? topVisibleVerse ?? highlightedIndex ?? 0
+        guard verses.indices.contains(target) else { return }
+        let key = VerseKey(translationCode: translationCode, bookOrdinal: bookOrdinal,
+                           chapter: chapter, verse: verses[target].verse)
+        modelContext.insert(Bookmark(verseKey: key.id))
+        try? modelContext.save()
+        bookmarkFlash = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { bookmarkFlash = false }
+    }
+
+    private func bookmarkCurrentPosition() {
+        // Prefer the position the user actually scrolled to; fall back to playback position.
+        bookmark(topVisibleVerse ?? speech.currentVerseIndex)
     }
 
     private func loadChapter() async {
@@ -82,171 +162,51 @@ struct ChapterReaderView: View {
     }
 }
 
-/// Bottom bar with play/pause, stop, rate + voice controls for read-aloud.
-struct AudioPlayerBar: View {
-    let verses: [Verse]
-    @Binding var highlightedIndex: Int?
-    @EnvironmentObject private var speech: SpeechService
+/// The reader's top action bar: Outline · Play/Pause · Bookmark, in that order.
+/// Audio *settings* (voice, speed, pitch) live in the main Settings screen now,
+/// so this bar only carries playback and navigation.
+struct ReaderTopBar: View {
+    let isPlaying: Bool
+    let onPlayPause: () -> Void
+    let onOutline: () -> Void
+    let onBookmark: () -> Void
+    @Binding var justBookmarked: Bool
 
-    /// True when a Premium/Siri-class voice is active (badge + default tint).
-    private var selectedVoiceIsPremium: Bool {
-        guard let v = AVSpeechSynthesisVoice(identifier: speech.voiceIdentifier ?? "") else { return false }
-        return v.quality == .premium || v.identifier.lowercased().contains("siri")
-    }
-
-    /// Icon tint: olive when the AI (or premium) voice is active, neutral otherwise.
-    private var voiceIconTint: Color {
-        if speech.useNeuralVoice && NeuralVoiceService.shared.isEngineReady {
-            return ReadingPrefs.shared.theme.swiftUIAccent
-        }
-        return selectedVoiceIsPremium ? ReadingPrefs.shared.theme.swiftUIAccent : Color.primary
-    }
-
-    /// Kicks off the one-time neural model download (~146 MB), then flips the engine on.
-    private func downloadGreeneVoice() async {
-        await withCheckedContinuation { continuation in
-            speech.downloadNeuralVoice { ok in
-                if !ok {
-                    // Surface failure via the player bar's error text path; caller can retry.
-                }
-                continuation.resume()
-            }
-        }
-    }
-
-    /// Human-friendly label for a Kokoro speaker id (e.g., "af_heart" → "Female · Heart").
-    private func speakerLabel(_ id: String) -> String {
-        let map: [String: String] = [
-            "af_heart": "Heart", "af_bella": "Bella", "af_nicole": "Nicole", "af_sky": "Sky",
-            "am_adam": "Adam", "am_michael": "Michael", "bf_emma": "Emma", "bf_isabella": "Isabella",
-            "bm_george": "George", "bm_lewis": "Lewis",
-        ]
-        let friendly = map[id.lowercased()] ?? id
-        let prefix = id.hasPrefix("a") ? "Female · " : "Male · "
-        return prefix + friendly
-    }
+    private var accent: Color { ReadingPrefs.shared.theme.swiftUIAccent }
 
     var body: some View {
-        VStack(spacing: 6) {
-            if let idx = speech.currentVerseIndex, verses.indices.contains(idx) {
-                Text("Reading verse \(idx + 1) of \(verses.count)")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+        HStack(spacing: 32) {
+            Button(action: onOutline) {
+                VStack(spacing: 2) {
+                    Image(systemName: "list.bullet.indent").font(.system(size: 19))
+                    Text("Outline").font(.caption2)
+                }
             }
+            .accessibilityLabel("Chapter outline")
 
-            HStack(spacing: 20) {
-                Button {
-                    speech.stop()
-                } label: {
-                    Image(systemName: "stop.fill")
+            Button(action: onPlayPause) {
+                VStack(spacing: 2) {
+                    Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                        .font(.system(size: 30))
+                        .foregroundStyle(accent)
+                    Text(isPlaying ? "Pause" : "Play").font(.caption2)
                 }
-                .accessibilityLabel("Stop reading aloud")
-                .disabled(!speech.isSpeaking)
-
-                Button {
-                    if speech.isSpeaking && !speech.isPaused {
-                        speech.pause()
-                    } else if speech.isPaused {
-                        speech.resume()
-                    } else {
-                        speech.playChapter(verses, fromIndex: highlightedIndex ?? 0)
-                    }
-                } label: {
-                    Image(systemName: speech.isSpeaking && !speech.isPaused ? "pause.circle.fill" : "play.circle.fill")
-                        .font(.system(size: 38))
-                }
-                .accessibilityLabel(speech.isSpeaking && !speech.isPaused ? "Pause reading aloud" : "Play chapter aloud")
-                .disabled(verses.isEmpty)
-
-                Button {
-                    // Skip to next verse while playing.
-                    if let cur = speech.currentVerseIndex, cur + 1 < verses.count {
-                        speech.playChapter(verses, fromIndex: cur + 1)
-                    }
-                } label: {
-                    Image(systemName: "forward.fill")
-                }
-                .accessibilityLabel("Skip to next verse")
-                .disabled(!speech.isSpeaking || (speech.currentVerseIndex ?? -1) >= verses.count - 1)
             }
+            .accessibilityLabel(isPlaying ? "Pause reading aloud" : "Play chapter aloud")
 
-            HStack {
-                Text("Speed").font(.caption).foregroundStyle(.secondary)
-                Slider(value: Binding(get: { Double(speech.rate) }, set: { speech.setRate(Float($0)) }), in: 0.2...0.7)
-                    .frame(width: 140)
-                    .accessibilityLabel("Reading speed")
-                    .accessibilityValue(String(format: "%.1f times normal", Double(speech.rate)))
-                Menu {
-                    Section(header: Text("Greene Voice (AI)")) {
-                        if !NeuralVoiceService.shared.isEngineReady {
-                            Button {
-                                Task { await downloadGreeneVoice() }
-                            } label: {
-                                HStack {
-                                    Text(speech.neuralDownloadProgress != nil ? "Downloading model…" : "Download Greene Voice")
-                                    Spacer()
-                                    Image(systemName: "arrow.down.circle")
-                                        .font(.caption2)
-                                }
-                            }
-                            .disabled(speech.neuralDownloadProgress != nil)
-                        } else {
-                            Button {
-                                speech.useNeuralVoice.toggle()
-                            } label: {
-                                HStack {
-                                    Text("Greene Voice (AI)")
-                                    Spacer()
-                                    Image(systemName: speech.useNeuralVoice ? "checkmark.circle.fill" : "circle")
-                                        .font(.caption2)
-                                }
-                            }
-                            // 11 Kokoro speakers (af_heart, af_bella, …) — pick the voice.
-                            Section(header: Text("Greene Voice speaker")) {
-                                ForEach(Array(NeuralVoiceService.voiceNames.enumerated()), id: \.offset) { idx, name in
-                                    Button {
-                                        speech.neuralSpeakerIndex = idx
-                                        speech.useNeuralVoice = true
-                                    } label: {
-                                        HStack {
-                                            Text(speakerLabel(name))
-                                            Spacer()
-                                            if speech.neuralSpeakerIndex == idx && speech.useNeuralVoice {
-                                                Image(systemName: "checkmark").font(.caption2)
-                                                    .foregroundStyle(.secondary)
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Section(header: Text("Device voices")) {
-                        ForEach(SpeechService.englishVoices, id: \.identifier) { v in
-                            Button {
-                                speech.useNeuralVoice = false
-                                speech.setVoice(identifier: v.identifier)
-                            } label: {
-                                HStack {
-                                    Text(v.name)
-                                    Spacer()
-                                    // Quality tier tag: Siri/Premium voices sound far
-                                    // more natural than the old compact defaults.
-                                    Text(SpeechService.tierLabel(for: v))
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
-                } label: {
-                    Image(systemName: "person.wave.2")
-                        .foregroundStyle(voiceIconTint)
+            Button(action: onBookmark) {
+                VStack(spacing: 2) {
+                    Image(systemName: justBookmarked ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 19))
+                        .foregroundStyle(justBookmarked ? accent : Color.primary)
+                    Text(justBookmarked ? "Saved" : "Save").font(.caption2)
                 }
-                .accessibilityLabel("Choose voice — Greene Voice AI or device voices")
             }
+            .accessibilityLabel("Bookmark this position")
         }
-        .padding(.horizontal, 24).padding(.vertical, 10)
-        .background(.ultraThinMaterial)
+        .padding(.vertical, 8)
+        .padding(.horizontal, 36)
+        .frame(maxWidth: .infinity)
+        .background(Color(ReadingPrefs.shared.theme.colors().background.withAlphaComponent(0.5)))
     }
 }

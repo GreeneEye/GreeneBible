@@ -36,6 +36,10 @@ struct GreeneBibleApp: App {
         //   --gb-deeplink plans | inspire          → Plans / Inspire tab (no route payload)
         // Tab prefix defaults to "read" for backward compatibility.
         let args = ProcessInfo.processInfo.arguments
+        // Mark onboarding complete so automated checks skip the intro carousel.
+        if args.contains("--gb-onboard") {
+            UserDefaults.standard.set(true, forKey: "gb.onboarded")
+        }
         if let idx = args.firstIndex(of: "--gb-deeplink"), idx + 1 < args.count {
             let parts = args[idx + 1].split(separator: "/").map(String.init)
             var route = args[idx + 1]

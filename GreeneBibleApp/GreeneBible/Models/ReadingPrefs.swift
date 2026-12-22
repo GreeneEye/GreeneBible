@@ -120,6 +120,11 @@ final class ReadingPrefs: ObservableObject {
     @Published var showVerseNumbers: Bool {
         didSet { UserDefaults.standard.set(showVerseNumbers, forKey: "gb.showVerseNumbers") }
     }
+    /// When on, every verse renders on its own line instead of one continuous
+    /// string (a "line per verse" reading mode).
+    @Published var splitVerses: Bool {
+        didSet { UserDefaults.standard.set(splitVerses, forKey: "gb.splitVerses") }
+    }
 
     /// App-wide accent color derived from the active theme, for SwiftUI chrome
     /// (tab tint, buttons, links). ReadingPrefs.shared.theme drives it.
@@ -133,6 +138,7 @@ final class ReadingPrefs: ObservableObject {
         kerning = d.object(forKey: "gb.kerning") as? Double ?? 0
         verseGap = d.object(forKey: "gb.verseGap") as? Double ?? 10
         showVerseNumbers = d.object(forKey: "gb.showVerseNumbers") as? Bool ?? true
+        splitVerses = d.object(forKey: "gb.splitVerses") as? Bool ?? false
         // One-time migration from the old ThemeKind raw values (system=0, light=1,
         // dark=2, sepia=3) to the new ordering (parchment=0, system=1, light=2, dark=3).
         // Only migrate when a legacy value actually exists — fresh installs always

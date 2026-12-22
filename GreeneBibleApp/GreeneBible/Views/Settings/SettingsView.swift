@@ -5,22 +5,19 @@ import SwiftData
 /// notifications, about & attributions. Reached from any tab's toolbar.
 struct SettingsView: View {
     @EnvironmentObject private var library: TranslationLibrary
+    @EnvironmentObject private var speech: SpeechService
     @ObservedObject private var prefs = ReadingPrefs.shared
     @ObservedObject private var strings = AppStrings.shared
-    @State private var showTypography = false
     @State private var showTranslations = false
     @State private var managedSelection = "KJV"
 
     var body: some View {
         NavigationStack {
             List {
-                Section(strings.t("Reading")) {
-                    Button {
-                        showTypography = true
-                    } label: {
-                        Label(strings.t("Font, size & spacing"), systemImage: "textformat.size")
-                    }
-                }
+                appearanceSection
+                readingSection
+                audioSection
+                audioSection
 
                 Section(strings.t("Language")) {
                     Picker(strings.t("Language"), selection: $strings.language) {
@@ -68,8 +65,117 @@ struct SettingsView: View {
             .greeneScrollTheme()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $showTypography) { TypographySheet(prefs: prefs) }
             .sheet(isPresented: $showTranslations) { TranslationsSheet(selectedCode: $managedSelection) }
+        }
+    }
+
+    // MARK: - Appearance (theme picker lives here now, not in a sheet)
+
+    private var appearanceSection: some View {
+        Section(header: Text("Theme")) {
+            Picker("Appearance", selection: $prefs.theme) {
+                ForEach(ThemeKind.pickerOrder) { kind in
+                    Text(kind.label).tag(kind)
+                }
+            }
+            .pickerStyle(.segmented)
+
+            ThemePreviewStrip(prefs: prefs)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+        }
+    }
+
+    // MARK: - Reading (typography with live preview; fonts open a browser push)
+
+    private var readingSection: some View {
+        Section(header: Text("Reading")) {
+            TypographyPreview(prefs: prefs)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                .padding(.vertical, 2)
+
+            NavigationLink {
+                FontBrowserView(prefs: prefs)
+            } label: {
+                HStack {
+                    Label("Font", systemImage: "textformat")
+                    Spacer()
+                    Text(prefs.fontFamily.isEmpty ? "Default" : prefs.fontFamily)
+                        .foregroundStyle(.secondary)
+                        .font(.caption)
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                }
+            }
+
+            VStack(alignment: .leading) {
+                HStack { Text("Font size"); Spacer(); Text("\(Int(prefs.fontSize)) pt").foregroundStyle(.secondary) }
+                Slider(value: $prefs.fontSize, in: 12...40, step: 1)
+            }
+            VStack(alignment: .leading) {
+                HStack { Text("Line height"); Spacer(); Text(String(format: "%.2f×", prefs.lineSpacingMultiplier)).foregroundStyle(.secondary) }
+                Slider(value: $prefs.lineSpacingMultiplier, in: 0.9...2.5, step: 0.05)
+            }
+            VStack(alignment: .leading) {
+                HStack { Text("Letter spacing"); Spacer(); Text(String(format: "%.1f pt", prefs.kerning)).foregroundStyle(.secondary) }
+                Slider(value: $prefs.kerning, in: -2...5, step: 0.5)
+            }
+            VStack(alignment: .leading) {
+                HStack { Text("Verse spacing"); Spacer(); Text("\(Int(prefs.verseGap)) pt").foregroundStyle(.secondary) }
+                Slider(value: $prefs.verseGap, in: 0...40, step: 2)
+            }
+
+            Toggle("Show verse numbers", isOn: $prefs.showVerseNumbers)
+            Toggle("One verse per line", isOn: $prefs.splitVerses)
+        }
+    }
+
+    // MARK: - Audio (voice/speed moved out of the reader bar)
+
+    private var audioSection: some View {
+        Section(header: Text("Audio")) {
+            VStack(alignment: .leading) {
+                HStack { Text("Reading speed"); Spacer(); Text(String(format: "%.1f×", Double(speech.rate))).foregroundStyle(.secondary) }
+                Slider(value: Binding(get: { Double(speech.rate) }, set: { speech.setRate(Float($0)) }), in: 0.2...0.7)
+                    .accessibilityLabel("Reading speed")
+            }
+
+            if !NeuralVoiceService.shared.isEngineReady {
+                Button {
+                    Task { await downloadGreeneVoice() }
+                } label: {
+                    HStack {
+                        Label(speech.neuralDownloadProgress != nil ? "Downloading model…" : "Download Greene Voice (AI)",
+                              systemImage: "person.wave.2")
+                        if speech.neuralDownloadProgress != nil { Spacer(); ProgressView().scaleEffect(0.7) }
+                    }
+                }
+                .disabled(speech.neuralDownloadProgress != nil)
+            } else {
+                Toggle("Use Greene Voice (AI)", isOn: $speech.useNeuralVoice)
+
+                if speech.useNeuralVoice {
+                    Picker("Greene Voice speaker", selection: $speech.neuralSpeakerIndex) {
+                        ForEach(Array(NeuralVoiceService.voiceNames.enumerated()), id: \.offset) { idx, name in
+                            Text(AudioSettingsHelpers.speakerLabel(name)).tag(idx)
+                        }
+                    }
+                }
+
+                Picker("Device voice", selection: Binding(
+                    get: { speech.voiceIdentifier ?? "" },
+                    set: { if !$0.isEmpty { speech.useNeuralVoice = false; speech.setVoice(identifier: $0) } })) {
+                    ForEach(SpeechService.englishVoices, id: \.identifier) { v in
+                        Text("\(v.name) · \(SpeechService.tierLabel(for: v))").tag(v.identifier)
+                    }
+                }
+            }
+        }
+    }
+
+    private func downloadGreeneVoice() async {
+        await withCheckedContinuation { cont in
+            speech.downloadNeuralVoice { _ in cont.resume() }
         }
     }
 

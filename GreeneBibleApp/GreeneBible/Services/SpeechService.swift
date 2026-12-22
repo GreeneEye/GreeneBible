@@ -194,6 +194,24 @@ final class SpeechService: NSObject, ObservableObject {
         isPaused = true
     }
 
+    /// Speak exactly one verse and then stop (used by the long-press menu's
+    /// "Read this verse"). Routes through whichever engine is active.
+    func readVerseOnly(_ text: String) {
+        stop()
+        isSpeaking = true
+        let phrase = Self.splitIntoPhrases(text).joined(separator: " ")
+        if useNeuralVoice && neuralEngine.isEngineReady {
+            neuralEngine.speak(text: phrase.isEmpty ? text : phrase,
+                               sid: neuralSpeakerId, speed: rateToNeuralSpeed(rate),
+                               onFinished: {})
+        } else {
+            let u = AVSpeechUtterance(string: phrase.isEmpty ? text : phrase)
+            u.voice = resolvedVoice
+            u.rate = rate
+            synthesizer.speak(u)
+        }
+    }
+
     func resume() {
         guard synthesizer.isPaused else { return }
         synthesizer.continueSpeaking()
