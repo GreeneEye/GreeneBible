@@ -33,11 +33,15 @@ final class NeuralVoiceService {
 
     // MARK: - Engine lifecycle
 
-    /// Call at launch: if the model pack is already on disk, build the engine.
+    /// Call at launch: if the model pack is already on disk, build the engine
+    /// off-main (loading a 134 MB model must never block the UI).
     func bootstrap() {
         guard FileManager.default.fileExists(atPath: modelDir.appendingPathComponent("model.int8.onnx").path) else { return }
-        buildEngine()
+        DispatchQueue.global(qos: .userInitiated).async { self.buildEngine() }
     }
+
+    /// True while the neural engine is loading (show a spinner, keep UI responsive).
+    private(set) var isBuildingEngine = false
 
     private var modelDir: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -74,9 +78,17 @@ final class NeuralVoiceService {
         func downloadNext(index: Int) {
             guard index < Self.modelFiles.count else {
                 if cancelDownloads { onDone(false); return }
-                buildEngine()
-                onProgress(1.0)
-                onDone(isEngineReady)
+                // Building the engine loads a 134 MB model — never do it on main.
+                isBuildingEngine = true
+                DispatchQueue.global(qos: .userInitiated).async {
+                    self.buildEngine()
+                    let ready = self.isEngineReady
+                    DispatchQueue.main.async {
+                        self.isBuildingEngine = false
+                        if ready { onProgress(1.0) }
+                        onDone(ready)
+                    }
+                }
                 return
             }
             let file = Self.modelFiles[index]

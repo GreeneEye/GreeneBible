@@ -61,6 +61,7 @@ struct ReadTabView: View {
                     }
                 }
             }
+            .greeneScrollTheme()
             .navigationTitle("Read")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -195,6 +196,7 @@ struct ChapterListView: View {
             }
             .padding()
         }
+        .greeneScrollTheme()
         .navigationTitle(bookName.isEmpty ? "Chapters" : bookName)
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }

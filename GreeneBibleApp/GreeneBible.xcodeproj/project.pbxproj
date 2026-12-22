@@ -36,6 +36,7 @@
 		BC26B8B9315920B5708064F2 /* plans.json in Resources */ = {isa = PBXBuildFile; fileRef = 22BBF80BAC912E13E766BB84 /* plans.json */; };
 		CB41C0084110E64728C3A2E9 /* StrongsBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C14D6D9C468C2A003C8473 /* StrongsBrowserView.swift */; };
 		CED28CECFAA51C712771DE50 /* ScriptureDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2CDB72B587501A1045B1A8 /* ScriptureDatabase.swift */; };
+		D2DA45B11D67048369121124 /* ThemeChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9967086F79672A7AF3492B08 /* ThemeChrome.swift */; };
 		D6C57DB92E147CFB1D69922F /* BibleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC2D5E1D63B0D16AB595FE7 /* BibleModels.swift */; };
 		DD3FF8FE021B1DCCA2FBBC85 /* strongs.json in Resources */ = {isa = PBXBuildFile; fileRef = C1B84E493D432A31ED34E590 /* strongs.json */; };
 		F52EC0A967C74C86CB224501 /* ReadTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F55382BA0F920E3599FCB8 /* ReadTabView.swift */; };
@@ -70,6 +71,7 @@
 		74A38B5D5CE06C3B9B5607C2 /* TranslationsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationsSheet.swift; sourceTree = "<group>"; };
 		7DC2D5E1D63B0D16AB595FE7 /* BibleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleModels.swift; sourceTree = "<group>"; };
 		9861D81FEB2B213D667FFF5B /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		9967086F79672A7AF3492B08 /* ThemeChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeChrome.swift; sourceTree = "<group>"; };
 		ABF2EE8AF9E82D823E650958 /* ReadNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadNavigation.swift; sourceTree = "<group>"; };
 		B8DC688927350E5F82220A9E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		BDD04C443DD64A4448373F19 /* PlanCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanCatalogService.swift; sourceTree = "<group>"; };
@@ -135,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				E4F55382BA0F920E3599FCB8 /* ReadTabView.swift */,
+				9967086F79672A7AF3492B08 /* ThemeChrome.swift */,
 				74A38B5D5CE06C3B9B5607C2 /* TranslationsSheet.swift */,
 				6284A08685CB994DDF003617 /* Compare */,
 				C0F07EADABB84F74E4481767 /* Inspire */,
@@ -369,6 +372,7 @@
 				CB41C0084110E64728C3A2E9 /* StrongsBrowserView.swift in Sources */,
 				781916B98DE3C49B780C95D4 /* StudySections.swift in Sources */,
 				7816DB8BA50CF9EBBDAF8613 /* StudyTabView.swift in Sources */,
+				D2DA45B11D67048369121124 /* ThemeChrome.swift in Sources */,
 				84F1624E3F1028E2782B6EC6 /* TranslationLibrary.swift in Sources */,
 				B9137A7353420723115FF94B /* TranslationsSheet.swift in Sources */,
 				FA5D241B93CAA26DC25CB8EB /* TypographySheet.swift in Sources */,
@@ -433,7 +437,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 339M4M39UM;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -496,7 +500,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 339M4M39UM;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

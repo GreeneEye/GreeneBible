@@ -41,6 +41,7 @@ struct ChapterReaderView: View {
 
             AudioPlayerBar(verses: verses, highlightedIndex: $highlightedIndex)
         }
+        .greeneScrollTheme()
         .navigationTitle("\(bookName) \(chapter)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

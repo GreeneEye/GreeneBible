@@ -21,6 +21,7 @@ struct PlansTabView: View {
                         .onTapGesture { planDetail = plan }
                 }
             }
+            .greeneScrollTheme()
             .navigationTitle("Plans")
             .navigationDestination(item: $planDetail) { plan in
                 PlanDetailView(plan: plan)
@@ -97,6 +98,7 @@ struct PlanDetailView: View {
                 }
             }
         }
+        .greeneScrollTheme()
         .navigationTitle(plan.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

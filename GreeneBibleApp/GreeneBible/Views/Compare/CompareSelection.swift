@@ -68,6 +68,7 @@ struct TranslationPickerSheet: View {
                     }
                 }
             }
+            .greeneScrollTheme()
             .navigationTitle("Compare Translations")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

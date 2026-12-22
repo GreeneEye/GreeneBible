@@ -20,6 +20,7 @@ struct InspireTabView: View {
                 verseSection
                 remindersSection
             }
+            .greeneScrollTheme()
             .navigationTitle(strings.t("Inspire"))
             .task {
                 loadHopeQuote()

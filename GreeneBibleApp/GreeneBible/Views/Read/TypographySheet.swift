@@ -102,6 +102,7 @@ struct TypographySheet: View {
                     .foregroundStyle(.red)
                 }
             }
+            .greeneScrollTheme()
             .navigationTitle("Reading Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

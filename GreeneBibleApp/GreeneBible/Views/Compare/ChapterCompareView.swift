@@ -49,6 +49,7 @@ struct ChapterCompareView: View {
                 .padding(.vertical, 12)
             }
         }
+        .greeneScrollTheme()
         .navigationTitle(titleText)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

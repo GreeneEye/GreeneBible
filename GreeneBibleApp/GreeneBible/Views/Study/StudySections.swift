@@ -51,6 +51,7 @@ struct SearchSection: View {
             } else {
                 List(results) { hit in SearchResultRow(hit: hit) }
                     .listStyle(.plain)
+                    .greeneScrollTheme()
             }
         }
         // Test hook: auto-run a prefilled query if one was seeded at launch.
@@ -140,6 +141,7 @@ struct SavedItemsList: View {
                     .listRowInsets(EdgeInsets())
             }
         }
+        .greeneScrollTheme()
     }
 }
 

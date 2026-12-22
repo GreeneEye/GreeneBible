@@ -38,6 +38,7 @@ struct ReminderTimesView: View {
                 Text("Times are local to this device and repeat every day. Today's verse is sent at each time.")
             }
         }
+        .greeneScrollTheme()
         .navigationTitle("Reminder times")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

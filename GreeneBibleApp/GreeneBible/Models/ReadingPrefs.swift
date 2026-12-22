@@ -63,6 +63,26 @@ enum ThemeKind: Int, CaseIterable, Identifiable {
         }
     }
 
+    /// Whole-app page background per theme (nil = leave system backgrounds alone).
+    var pageColor: Color? {
+        switch self {
+        case .parchmentOlive: return Color(red: 0.957, green: 0.929, blue: 0.863)
+        case .night:          return Color(red: 0.086, green: 0.071, blue: 0.055)
+        case .lowLight:       return Color(red: 0.871, green: 0.847, blue: 0.784)
+        case .dark:           return Color(white: 0.10)
+        case .system, .light: return nil
+        }
+    }
+
+    /// System appearance forced app-wide so nav/tab chrome follows Dark/Night themes.
+    var preferredScheme: ColorScheme? {
+        switch self {
+        case .night, .dark:                   return .dark
+        case .parchmentOlive, .lowLight, .light: return .light
+        case .system:                         return nil
+        }
+    }
+
     /// SwiftUI accent used across the app chrome (tints, section icons, links).
     var swiftUIAccent: Color {
         switch self {

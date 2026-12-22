@@ -24,3 +24,9 @@ GreeneBibleApp/build/
 # Vendored neural voice binaries (220MB) — fetched on demand via
 tools/fetch_sherpa.sh instead of committed to git.
 GreeneBibleApp/SherpaOnnxLocal/Binary/*.xcframework/
+
+# Xcode user-specific data
+**/xcuserdata/
+
+# SwiftPM local package user data
+**/.swiftpm/xcode/xcuserdata/

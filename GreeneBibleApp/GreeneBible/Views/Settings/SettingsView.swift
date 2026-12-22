@@ -65,6 +65,7 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .greeneScrollTheme()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showTypography) { TypographySheet(prefs: prefs) }

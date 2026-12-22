@@ -34,6 +34,7 @@ struct TranslationsSheet: View {
                 }
                 .padding(.vertical, 4)
             }
+            .greeneScrollTheme()
             .navigationTitle("Translations")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

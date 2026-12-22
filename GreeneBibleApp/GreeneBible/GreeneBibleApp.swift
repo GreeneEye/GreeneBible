@@ -57,6 +57,10 @@ struct GreeneBibleApp: App {
                 UserDefaults.standard.set(route, forKey: key)
             }
         }
+        // Optional theme override for automated visual verification (--gb-theme N).
+        if let idx = args.firstIndex(of: "--gb-theme"), idx + 1 < args.count {
+            UserDefaults.standard.set(Int(args[idx + 1]) ?? 0, forKey: "gb.theme")
+        }
         // Optional prefilled search query for Study-tab automated checks.
         if let idx = args.firstIndex(of: "--gb-search"), idx + 1 < args.count {
             UserDefaults.standard.set(args[idx + 1], forKey: "gb.debugSearchQuery")
@@ -72,6 +76,8 @@ struct ContentView: View {
     @EnvironmentObject private var appRouter: AppRouter
     /// UI language (persisted; runtime switch without restart).
     @ObservedObject private var strings = AppStrings.shared
+    /// Observed so tab tint + appearance update the instant a theme is chosen.
+    @ObservedObject private var prefs = ReadingPrefs.shared
     /// First-run onboarding gate (persisted in UserDefaults).
     @State private var hasOnboarded = UserDefaults.standard.bool(forKey: "gb.onboarded")
 
@@ -108,7 +114,9 @@ struct ContentView: View {
                 .tag(4)
                 .tabItem { Label(strings.t("Settings"), systemImage: "gearshape") }
         }
-        .tint(ReadingPrefs.shared.theme.swiftUIAccent)
+        .tint(prefs.theme.swiftUIAccent)
+        // Force system appearance app-wide so nav/tab chrome follows Dark/Night.
+        .preferredColorScheme(prefs.theme.preferredScheme)
         // Any queued route (search result, saved item, notification deep link)
         // pulls the user into the Read tab.
         .onChange(of: readNavigation.pendingRoute) { newRoute in

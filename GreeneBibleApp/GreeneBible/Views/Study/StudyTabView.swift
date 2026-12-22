@@ -31,6 +31,7 @@ struct StudyTabView: View {
                 case .strongs: StrongsBrowserView()
                 }
             }
+            .greenePage()
             .navigationTitle("Study")
         }
         // Test hook: `--gb-deeplink study/search|saved|strongs` selects a section.
