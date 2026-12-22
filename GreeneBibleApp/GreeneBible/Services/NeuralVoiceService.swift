@@ -8,7 +8,12 @@ import SherpaOnnx
 /// Neural TTS engine wrapper: Kokoro-82M (int8) via sherpa-onnx, running fully
 /// on-device with no network dependency after first download.
 /// Model files are hosted on our own GitHub release (GreeneEye/GreeneBible v0.2.0).
-final class NeuralVoiceService {
+///
+/// IMPORTANT: This is an ObservableObject so the Settings UI can react when the
+/// engine finishes loading (or fails to). Without @Published state, SwiftUI shows
+/// a frozen "Download" button / stale speaker list because it never learns that
+/// `isEngineReady` flipped from false to true off the main thread.
+final class NeuralVoiceService: ObservableObject {
     static let shared = NeuralVoiceService()
 
     /// Files needed for the English voice pack, in download order.
@@ -19,14 +24,20 @@ final class NeuralVoiceService {
         ("lexicon-en-us.txt", 6_200_000),
     ]
 
-    /// Documented Kokoro v0.19 English speaker IDs (voices.bin order).
+    /// Official Kokoro v0.19 English speaker bank, in the exact order stored in
+    /// voices.bin (sid 0..10). Labels must match this file or speakers sound identical.
     static var voiceNames: [String] {
-        ["af_heart", "af_bella", "af_nicole", "af_sky",
+        ["af", "af_bella", "af_nicole", "af_sarah", "af_sky",
          "am_adam", "am_michael", "bf_emma", "bf_isabella",
          "bm_george", "bm_lewis"]
     }
 
-    private(set) var isEngineReady = false
+    @Published private(set) var isEngineReady = false
+    @Published private(set) var isBuildingEngine = false
+    /// Set when the engine failed to build despite files being present, so Settings
+    /// can offer a "Retry / Re-download" action instead of hiding the button forever.
+    @Published private(set) var engineFailed = false
+
     private var wrapper: SherpaOnnxOfflineTtsWrapper?
     private let synthQueue = DispatchQueue(label: "neural.voice.synth", qos: .userInitiated)
     private var cancelDownloads = false
@@ -40,15 +51,12 @@ final class NeuralVoiceService {
         DispatchQueue.global(qos: .userInitiated).async { self.buildEngine() }
     }
 
-    /// True while the neural engine is loading (show a spinner, keep UI responsive).
-    private(set) var isBuildingEngine = false
-
     private var modelDir: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appendingPathComponent("GreeneVoice", isDirectory: true)
     }
 
-    private func buildEngine() {
+    private func buildEngine(_ completion: ((Bool) -> Void)? = nil) {
         #if canImport(SherpaOnnx)
         let kokoro = sherpaOnnxOfflineTtsKokoroModelConfig(
             model: modelDir.appendingPathComponent("model.int8.onnx").path,
@@ -57,10 +65,22 @@ final class NeuralVoiceService {
             lexicon: modelDir.appendingPathComponent("lexicon-en-us.txt").path)
         let modelConfig = sherpaOnnxOfflineTtsModelConfig(kokoro: kokoro, numThreads: 2, debug: 0)
         var ttsConfig = sherpaOnnxOfflineTtsConfig(model: modelConfig)
-        wrapper = SherpaOnnxOfflineTtsWrapper(config: &ttsConfig)
-        isEngineReady = wrapper != nil
+        let built = SherpaOnnxOfflineTtsWrapper(config: &ttsConfig)
+        // The C wrapper's `tts` pointer is nil if creation failed — detect that.
+        let ok = built.tts != nil
+        DispatchQueue.main.async {
+            self.wrapper = ok ? built : nil
+            self.isEngineReady = ok
+            self.engineFailed = !ok
+            NSLog("GreeneBible: neural engine build \(ok ? "SUCCEEDED" : "FAILED (null tts pointer)")")
+            completion?(ok)
+        }
         #else
-        isEngineReady = false
+        DispatchQueue.main.async {
+            self.isEngineReady = false
+            self.engineFailed = true
+            completion?(false)
+        }
         #endif
     }
 
@@ -78,11 +98,11 @@ final class NeuralVoiceService {
         func downloadNext(index: Int) {
             guard index < Self.modelFiles.count else {
                 if cancelDownloads { onDone(false); return }
-                // Building the engine loads a 134 MB model — never do it on main.
-                isBuildingEngine = true
-                DispatchQueue.global(qos: .userInitiated).async {
-                    self.buildEngine()
-                    let ready = self.isEngineReady
+                // Building the engine loads a 134 MB model — never block main.
+                // buildEngine() publishes its result on the main thread itself,
+                // so we just mark "building" here and let the service notify us.
+                DispatchQueue.main.async { self.isBuildingEngine = true }
+                buildEngine { ready in
                     DispatchQueue.main.async {
                         self.isBuildingEngine = false
                         if ready { onProgress(1.0) }

@@ -4,13 +4,19 @@ import SwiftUI
 enum AudioSettingsHelpers {
     static func speakerLabel(_ id: String) -> String {
         let map: [String: String] = [
-            "af_heart": "Heart", "af_bella": "Bella", "af_nicole": "Nicole", "af_sky": "Sky",
+            "af": "Ava", "af_bella": "Bella", "af_nicole": "Nicole", "af_sarah": "Sarah", "af_sky": "Sky",
             "am_adam": "Adam", "am_michael": "Michael", "bf_emma": "Emma", "bf_isabella": "Isabella",
             "bm_george": "George", "bm_lewis": "Lewis",
         ]
         let friendly = map[id.lowercased()] ?? id
-        let prefix = id.hasPrefix("a") ? "Female · " : "Male · "
-        return prefix + friendly
+        // "a" prefix = female voice, "b"/"am"/"bm" handled by gender token.
+        let gender: String
+        if id.hasPrefix("af_") || id == "af" { gender = "Female · " }
+        else if id.hasPrefix("am_") { gender = "Male · " }
+        else if id.hasPrefix("bf_") { gender = "Female · " }
+        else if id.hasPrefix("bm_") { gender = "Male · " }
+        else { gender = "" }
+        return gender + friendly
     }
 }
 

@@ -8,6 +8,9 @@ struct SettingsView: View {
     @EnvironmentObject private var speech: SpeechService
     @ObservedObject private var prefs = ReadingPrefs.shared
     @ObservedObject private var strings = AppStrings.shared
+    /// Observe the neural engine so the Audio section updates the instant it finishes
+    /// loading (or fails) — previously the UI was frozen on stale state.
+    @ObservedObject private var neural = NeuralVoiceService.shared
     @State private var showTranslations = false
     @State private var managedSelection = "KJV"
 
@@ -145,13 +148,24 @@ struct SettingsView: View {
                 Label("Greene Voice (AI)", systemImage: "person.wave.2")
             }
 
-            if !NeuralVoiceService.shared.isEngineReady {
+            // Engine state machine, driven by observed `neural` so the UI refreshes
+            // when loading finishes or fails:
+            //   not downloaded  → Download button
+            //   building        → spinner
+            //   ready           → speaker picker (each tap plays a preview)
+            //   failed          → Retry / Re-download button
+            if neural.isBuildingEngine {
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text("Preparing Greene Voice…").foregroundStyle(.secondary).font(.caption)
+                }
+            } else if !neural.isEngineReady {
                 Button {
                     Task { await downloadGreeneVoice() }
                 } label: {
                     HStack {
-                        Label(speech.neuralDownloadProgress != nil ? "Downloading model…" : "Download Greene Voice model",
-                              systemImage: "arrow.down.circle")
+                        Label(neural.engineFailed ? "Retry / Re-download Greene Voice" : "Download Greene Voice",
+                              systemImage: neural.engineFailed ? "arrow.triangle.2.circlepath" : "arrow.down.circle")
                         if speech.neuralDownloadProgress != nil { Spacer(); ProgressView().scaleEffect(0.7) }
                     }
                 }
